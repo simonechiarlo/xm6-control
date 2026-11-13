@@ -4,6 +4,7 @@ import SonyHeadphonesKit
 /// Listening mode and equalizer. Both answer "how should this sound", so they share
 /// one section.
 struct SoundSection: View {
+    @EnvironmentObject private var profileStore: EqualizerProfileStore
     @EnvironmentObject private var controller: HeadphonesController
 
     private var effectiveMode: ListeningMode? {
@@ -59,6 +60,7 @@ struct SoundSection: View {
 
             if let presetCode = effectivePresetCode {
                 equalizer(presetCode: presetCode)
+                profilesSection
             }
         }
     }
@@ -85,6 +87,69 @@ struct SoundSection: View {
         if known == .custom {
             customBands
         }
+    }
+
+    private var reportedBands: [Int]? {
+        guard let bands = controller.equalizer?.bands,
+              bands.count == SonyCommands.defaultBandCount else { return nil }
+        return bands
+    }
+
+    private var profilesSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("Profiles").foregroundStyle(.secondary)
+                Spacer()
+                Button("Save Current…") {
+                    guard let bands = reportedBands,
+                          let name = ProfilePrompt.askForName(
+                            title: "Save Equalizer Profile",
+                            message: "Save the current equalizer curve on this Mac.",
+                            suggested: "My Profile", confirm: "Save"
+                          ) else { return }
+                    profileStore.add(name: name, bands: bands)
+                }
+                .disabled(reportedBands == nil)
+                .controlSize(.small)
+            }
+            ForEach(profileStore.profiles) { profile in
+                HStack {
+                    Button(profile.name) { controller.setEqualizerBands(profile.bands) }
+                        .buttonStyle(.borderless)
+                    Spacer()
+                    if controller.equalizer?.preset == .custom && reportedBands == profile.bands {
+                        Image(systemName: "checkmark").foregroundStyle(Color.accentColor)
+                            .accessibilityLabel("Active profile")
+                    }
+                    Menu {
+                        Button("Rename…") {
+                            if let name = ProfilePrompt.askForName(
+                                title: "Rename Profile", message: "Choose a new profile name.",
+                                suggested: profile.name, confirm: "Rename"
+                            ) { profileStore.rename(profile.id, to: name) }
+                        }
+                        Button("Update with Current Curve") {
+                            if let bands = reportedBands { profileStore.overwrite(profile.id, with: bands) }
+                        }
+                        .disabled(reportedBands == nil || reportedBands == profile.bands)
+                        Divider()
+                        Button("Delete…", role: .destructive) {
+                            if ProfilePrompt.confirmDelete(profile.name) { profileStore.delete(profile.id) }
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                    }
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                    .accessibilityLabel("Manage profile \(profile.name)")
+                }
+            }
+            if profileStore.profiles.isEmpty {
+                Text("Save an equalizer curve to use it again later.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
     }
 
     private var customBands: some View {

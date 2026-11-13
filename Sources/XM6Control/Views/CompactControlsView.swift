@@ -4,6 +4,7 @@ import SonyHeadphonesKit
 /// The menu bar panel: every frequently used control, laid out like a Control
 /// Center module.
 struct CompactControlsView: View {
+    @EnvironmentObject private var profileStore: EqualizerProfileStore
     @EnvironmentObject private var controller: HeadphonesController
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
@@ -116,6 +117,12 @@ struct CompactControlsView: View {
                     ForEach(EqualizerPreset.allCases) { preset in
                         Button(preset.label) { controller.setEqualizerPreset(preset) }
                     }
+                    if !profileStore.profiles.isEmpty {
+                        Divider()
+                        ForEach(profileStore.profiles) { profile in
+                            Button(profile.name) { controller.setEqualizerBands(profile.bands) }
+                        }
+                    }
                 }
                 .fixedSize()
                 .accessibilityLabel("Equalizer preset, \(currentEqualizerLabel)")
@@ -124,8 +131,7 @@ struct CompactControlsView: View {
     }
 
     private var currentEqualizerLabel: String {
-        guard let equalizer = controller.equalizer else { return EqualizerPreset.off.label }
-        return equalizer.preset?.label ?? "Personalized"
+        profileStore.displayName(for: controller.equalizer)
     }
 
     private func devicesList(_ devices: [MultipointDevice]) -> some View {
@@ -180,8 +186,7 @@ struct CompactControlsView: View {
     private var appRow: some View {
         HStack(spacing: 8) {
             Button("Open XM6 Control") {
-                openWindow(id: "main")
-                NSApp.activate()
+                MainWindowTracker.shared.show(using: openWindow)
             }
             Spacer()
             // Not `SettingsLink`: opened from a menu bar panel it never activates the
