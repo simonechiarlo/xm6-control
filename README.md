@@ -18,6 +18,8 @@
 | Listening Mode (Standard / Background Music / Cinema) | ✅ including BGM room size (My Room / Living Room / Cafe) |
 | Equalizer presets (Off, Heavy, Clear, Hard, Soft, Custom) | ✅ XM6-native preset codes |
 | Custom equalizer | ✅ ten band faders, written live as you drag |
+| Equalizer profiles | ✅ save, rename, update and switch named curves from the window or menu bar |
+| Open at login | ✅ system-managed switch in Settings |
 | Battery level + charging status | ✅ live updates |
 | Multipoint device list with names | ✅ shows all connected devices |
 | Playback source switching ("Play here") | ✅ one click |
@@ -60,6 +62,10 @@ On first launch macOS asks for Bluetooth permission. Click **Allow**. Make sure 
 By default XM6 Control behaves like a normal Mac app: a Dock icon, and a window when you open it. The menu bar panel is always there too, so quick changes never need the window.
 
 If you would rather it stay out of the way entirely, turn on **Show only in the menu bar** in Settings (⌘,). That drops the Dock icon and the app-switcher entry, and the menu bar panel becomes the whole interface. The panel's gear button opens the same Settings window, so turning it off brings the window and Dock icon back.
+
+### Equalizer profiles
+
+Use **Save Current…** in Sound to save the curve reported by the headphones. Click a profile to apply it, or use its menu to rename, update or delete it. Profiles are stored on this Mac and can also be applied from the menu bar equalizer menu. Applying one replaces the headphones' single custom curve. Bass Boost, Vocal and Treble Boost are included as starting points.
 
 ### Widget
 
