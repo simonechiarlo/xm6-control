@@ -19,17 +19,6 @@ enum ProbeMode {
         guard let flagIndex = args.firstIndex(of: "--probe") else { return }
         active = true
 
-        let payloads: [(SonyMessageType, [UInt8])] = args[(flagIndex + 1)...].compactMap { raw in
-            var body = raw
-            var type = SonyMessageType.command1
-            if body.hasPrefix("t2:") {
-                type = .command2
-                body = String(body.dropFirst(3))
-            }
-            let bytes = body.split(separator: " ").compactMap { UInt8($0, radix: 16) }
-            return bytes.isEmpty ? nil : (type, bytes)
-        }
-
         let logURL = FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("XM6 Control/probe.log")
@@ -43,14 +32,20 @@ enum ProbeMode {
             }
         }
 
-        func hex(_ bytes: [UInt8]) -> String {
-            bytes.map { String(format: "%02x", $0) }.joined(separator: " ")
+        // Every argument has to be a valid payload: a typo stops the probe rather than
+        // sending something else.
+        let payloads = args[(flagIndex + 1)...].map { raw in
+            guard let payload = Hex.payload(raw) else {
+                emit("ERROR: not a hex payload: \"\(raw)\"")
+                exit(1)
+            }
+            return payload
         }
 
         let probe = HeadphonesController()
         controller = probe
         probe.rawMessageHandler = { type, payload in
-            emit("RX[\(type == .command2 ? "T2" : "T1")] \(hex(payload))")
+            emit("RX[\(type == .command2 ? "T2" : "T1")] \(Hex.string(payload))")
         }
 
         Task { @MainActor in
@@ -67,7 +62,7 @@ enum ProbeMode {
             try? await Task.sleep(nanoseconds: 3_000_000_000)
 
             for (type, payload) in payloads {
-                emit("TX[\(type == .command2 ? "T2" : "T1")] \(hex(payload))")
+                emit("TX[\(type == .command2 ? "T2" : "T1")] \(Hex.string(payload))")
                 probe.sendRaw(payload, type: type)
                 try? await Task.sleep(nanoseconds: 1_500_000_000)
             }

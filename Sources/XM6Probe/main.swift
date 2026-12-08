@@ -8,23 +8,16 @@ import SonyHeadphonesKit
 //   All inbound messages are printed for ~4s after the last send, then exit.
 //   Prefix an argument with "t2:" to send it on the second message table (0x0e).
 
-func parseHex(_ s: String) -> (SonyMessageType, [UInt8])? {
-    var body = s
-    var type = SonyMessageType.command1
-    if body.hasPrefix("t2:") {
-        type = .command2
-        body = String(body.dropFirst(3))
+/// Every argument has to be a valid payload: a typo stops the tool rather than sending
+/// something else.
+let payloads = CommandLine.arguments.dropFirst().map { argument in
+    guard let payload = Hex.payload(argument) else {
+        print("error: not a hex payload: \"\(argument)\"")
+        exit(1)
     }
-    let bytes = body.split(separator: " ").compactMap { UInt8($0, radix: 16) }
-    guard !bytes.isEmpty else { return nil }
-    return (type, bytes)
+    return payload
 }
 
-func hexString(_ bytes: [UInt8]) -> String {
-    bytes.map { String(format: "%02x", $0) }.joined(separator: " ")
-}
-
-let payloads = CommandLine.arguments.dropFirst().compactMap(parseHex)
 guard !payloads.isEmpty else {
     print("usage: xm6probe \"f6 05\" \"t2:36 02\" ...")
     exit(1)
@@ -34,7 +27,7 @@ Task { @MainActor in
     let controller = HeadphonesController()
     controller.rawMessageHandler = { type, payload in
         let table = type == .command2 ? "T2" : "T1"
-        print("RX[\(table)] \(hexString(payload))")
+        print("RX[\(table)] \(Hex.string(payload))")
     }
     controller.autoConnect()
 
@@ -51,7 +44,7 @@ Task { @MainActor in
 
     for (type, payload) in payloads {
         let table = type == .command2 ? "T2" : "T1"
-        print("TX[\(table)] \(hexString(payload))")
+        print("TX[\(table)] \(Hex.string(payload))")
         controller.sendRaw(payload, type: type)
         try? await Task.sleep(nanoseconds: 1_500_000_000)
     }

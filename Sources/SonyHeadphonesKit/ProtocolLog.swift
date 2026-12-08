@@ -37,8 +37,7 @@ final class ProtocolLog {
 
     func log(_ direction: String, _ bytes: [UInt8], note: String = "") {
         guard isEnabled else { return }
-        let hex = bytes.map { String(format: "%02x", $0) }.joined(separator: " ")
-        appendLine("\(formatter.string(from: Date())) \(direction) \(hex)\(note.isEmpty ? "" : "  // \(note)")\n")
+        appendLine("\(formatter.string(from: Date())) \(direction) \(Hex.string(bytes))\(note.isEmpty ? "" : "  // \(note)")\n")
     }
 
     private func appendLine(_ line: String) {
