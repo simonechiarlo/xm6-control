@@ -136,6 +136,10 @@ Turn on **Write protocol log** in Settings to capture a hex transcript of every 
 swift test
 ```
 
+### Code style
+
+[SwiftFormat](https://github.com/nicklockwood/SwiftFormat) and [SwiftLint](https://github.com/realm/SwiftLint) keep the code consistent, configured in `.swiftformat` and `.swiftlint.yml`. `./Scripts/lint.sh` checks the code, as CI does on every push, and `./Scripts/lint.sh --fix` reformats it. The first run downloads the exact tool versions the script pins and verifies their checksums.
+
 ## Troubleshooting
 
 | Symptom | Fix |

@@ -34,6 +34,9 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: xcodebuild -version && swift --version
+      - name: Code style
+        if: matrix.xcode == '27.2' # the result doesn't depend on Xcode, so check once
+        run: ./Scripts/lint.sh
       - name: Protocol tests
         run: swift test
       - name: Install XcodeGen
