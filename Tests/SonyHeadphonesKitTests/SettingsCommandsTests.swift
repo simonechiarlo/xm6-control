@@ -23,6 +23,13 @@ struct SettingsCommandsTests {
         #expect(SonyCommands.decodeBattery(bytes("25 00 64 01")) == BatteryStatus(level: 100, isCharging: true))
     }
 
+    @Test("A battery level outside 0-100 is clamped")
+    func batteryLevelIsClamped() {
+        #expect(SonyCommands.decodeBattery(bytes("23 00 c8 00"))?.level == 100) // 200%
+        #expect(SonyCommands.decodeBattery(bytes("23 00 ff 00"))?.level == 100)
+        #expect(BatteryStatus(level: -5, isCharging: false).level == 0)
+    }
+
     @Test("Battery replies of another battery type, or too short, are rejected", arguments: [
         "23 01 48 00", // type 0x01, not the single battery (0x00) these headphones have
         "23 00 48",
