@@ -2,8 +2,8 @@
 # Builds "XM6 Control.app" with its WidgetKit extension embedded.
 #
 # Needs full Xcode: a widget extension is an .appex bundle with App Intents metadata,
-# which only xcodebuild produces. `swift build` still builds the app alone (no widget)
-# with just the Command Line Tools.
+# which only xcodebuild produces, and the SwiftUI macros the app uses ship only with
+# Xcode, not with the Command Line Tools.
 #
 # Code signing: Xcode refuses to sign the extension's entitlements without a development
 # team, so xcodebuild runs unsigned and the bundle is signed here instead. If a

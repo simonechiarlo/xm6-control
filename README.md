@@ -39,13 +39,13 @@ The app is **event-driven**: 0% CPU at idle, no polling, negligible battery impa
 ## Requirements
 
 - macOS 26+ (built and tested on macOS 27)
-- Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). A widget extension can only be built by `xcodebuild`. With just the Command Line Tools, `swift build` still builds the app without the widget
+- Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). The Command Line Tools alone are not enough: the widget extension can only be built by `xcodebuild`, and the SwiftUI macros the app uses ship only with Xcode
 - A Sony WH-1000XM6 paired in **System Settings → Bluetooth**
 
 ## Build & Run
 
 ```sh
-git clone <this-repo>
+git clone https://github.com/simonechiarlo/xm6-control.git
 cd xm6-control
 ./Scripts/build_app.sh
 open ".build/XM6 Control.app"

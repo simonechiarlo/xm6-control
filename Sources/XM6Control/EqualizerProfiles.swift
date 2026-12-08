@@ -125,9 +125,8 @@ final class EqualizerProfileStore: ObservableObject {
 
 /// Native prompts for naming and deleting profiles.
 ///
-/// `NSAlert` rather than a SwiftUI sheet: a sheet needs view-local presentation state,
-/// and `@State` cannot compile against the Command Line Tools this project builds
-/// with. An alert with a text field is also exactly how macOS asks for a name.
+/// `NSAlert` rather than a SwiftUI sheet: an alert with a text field is exactly how
+/// macOS asks for a name.
 @MainActor
 enum ProfilePrompt {
     /// Asks for a name. Returns nil when cancelled; an empty entry falls back to the
