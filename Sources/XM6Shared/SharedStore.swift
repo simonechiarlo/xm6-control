@@ -10,7 +10,7 @@ import Foundation
 public enum SharedStore {
     public static let widgetKind = "XM6HeadphonesWidget"
 
-    private static let commandNotification = "com.local.xm6control.widget-command" as CFString
+    private static let commandNotification = "cloud.smolstuff.xm6control.widget-command" as CFString
 
     /// The real home folder: inside the widget's sandbox `NSHomeDirectory()` points at
     /// its container, which the app can't see.

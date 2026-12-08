@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleIdentifier</key>
-	<string>com.local.xm6probe</string>
+	<string>cloud.smolstuff.xm6probe</string>
 	<key>CFBundleName</key>
 	<string>XM6Probe</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
