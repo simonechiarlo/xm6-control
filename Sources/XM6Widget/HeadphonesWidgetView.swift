@@ -1,6 +1,6 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
-import AppIntents
 import XM6Shared
 
 struct HeadphonesWidgetView: View {
@@ -191,7 +191,7 @@ struct HeadphonesWidgetView: View {
                                         : (showsPill ? Color.primary : Color.secondary)
                                 )
                                 .overlay(alignment: .bottom) {
-                                    if isSelected && !showsPill {
+                                    if isSelected, !showsPill {
                                         Circle()
                                             .fill(Color.accentColor)
                                             .frame(width: 3, height: 3)

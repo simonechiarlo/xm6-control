@@ -36,7 +36,7 @@ public final class RFCOMMConnection: NSObject {
     /// Guards the one-shot retry when a channel open fails outright.
     private var didRetryChannelOpen = false
 
-    public override init() {
+    override public init() {
         super.init()
     }
 
@@ -74,7 +74,7 @@ public final class RFCOMMConnection: NSObject {
                 return
             }
             self.device = device
-            self.didRetryChannelOpen = false
+            didRetryChannelOpen = false
 
             if device.isConnected() {
                 beginServiceDiscovery(on: device)
@@ -162,11 +162,11 @@ public final class RFCOMMConnection: NSObject {
             didRetryChannelOpen = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
                 guard let self, self.device === device else { return }
-                self.openChannel(device: device, record: record)
+                openChannel(device: device, record: record)
             }
             return
         }
-        self.channel = newChannel
+        channel = newChannel
     }
 
     private static func sdpUUID(_ uuidString: String) -> IOBluetoothSDPUUID? {
@@ -213,8 +213,8 @@ extension RFCOMMConnection {
 
 // MARK: - IOBluetoothRFCOMMChannelDelegate
 
-// IOBluetooth predates Swift concurrency and doesn't say which thread calls the
-// delegate. It's the main thread here, and @preconcurrency checks that at run time.
+/// IOBluetooth predates Swift concurrency and doesn't say which thread calls the
+/// delegate. It's the main thread here, and @preconcurrency checks that at run time.
 extension RFCOMMConnection: @preconcurrency IOBluetoothRFCOMMChannelDelegate {
     public func rfcommChannelOpenComplete(_ rfcommChannel: IOBluetoothRFCOMMChannel!, status error: IOReturn) {
         guard rfcommChannel === channel else { return } // stale channel from an old attempt

@@ -1,5 +1,5 @@
-import SwiftUI
 import SonyHeadphonesKit
+import SwiftUI
 
 /// The connected dashboard: one grouped form, laid out the way System Settings lays
 /// out a device, with the frequently changed controls at the top.

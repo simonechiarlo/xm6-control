@@ -1,6 +1,6 @@
-import SwiftUI
 import ServiceManagement
 import SonyHeadphonesKit
+import SwiftUI
 
 /// App preferences, in the standard ⌘, window rather than as checkboxes under the
 /// headphone controls they have nothing to do with.

@@ -106,4 +106,5 @@ iconutil.waitUntilExit()
 guard iconutil.terminationStatus == 0 else {
     fatalError("iconutil failed with status \(iconutil.terminationStatus)")
 }
+
 print("Wrote \(icnsPath.path)")

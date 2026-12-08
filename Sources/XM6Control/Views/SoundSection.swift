@@ -1,5 +1,5 @@
-import SwiftUI
 import SonyHeadphonesKit
+import SwiftUI
 
 /// Listening mode and equalizer. Both answer "how should this sound", so they share
 /// one section.
@@ -103,9 +103,9 @@ struct SoundSection: View {
                 Button("Save Current…") {
                     guard let bands = reportedBands,
                           let name = ProfilePrompt.askForName(
-                            title: "Save Equalizer Profile",
-                            message: "Save the current equalizer curve on this Mac.",
-                            suggested: "My Profile", confirm: "Save"
+                              title: "Save Equalizer Profile",
+                              message: "Save the current equalizer curve on this Mac.",
+                              suggested: "My Profile", confirm: "Save"
                           ) else { return }
                     profileStore.add(name: name, bands: bands)
                 }
@@ -117,7 +117,7 @@ struct SoundSection: View {
                     Button(profile.name) { controller.setEqualizerBands(profile.bands) }
                         .buttonStyle(.borderless)
                     Spacer()
-                    if controller.equalizer?.preset == .custom && reportedBands == profile.bands {
+                    if controller.equalizer?.preset == .custom, reportedBands == profile.bands {
                         Image(systemName: "checkmark").foregroundStyle(Color.accentColor)
                             .accessibilityLabel("Active profile")
                     }

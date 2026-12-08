@@ -1,5 +1,5 @@
-import Testing
 @testable import SonyHeadphonesKit
+import Testing
 
 @Suite("FrameParser: reassembling frames from Bluetooth reads")
 struct FrameParserTests {

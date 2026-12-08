@@ -1,5 +1,5 @@
-import SwiftUI
 import SonyHeadphonesKit
+import SwiftUI
 
 struct DevicesSection: View {
     @EnvironmentObject private var controller: HeadphonesController

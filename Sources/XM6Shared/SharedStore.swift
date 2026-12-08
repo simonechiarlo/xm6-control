@@ -76,7 +76,7 @@ public enum SharedStore {
         return try? JSONDecoder().decode(type, from: data)
     }
 
-    private static func write<T: Encodable>(_ value: T, to name: String) {
+    private static func write(_ value: some Encodable, to name: String) {
         guard let file = url(name), let data = try? JSONEncoder().encode(value) else { return }
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? data.write(to: file, options: .atomic)

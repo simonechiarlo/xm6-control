@@ -12,7 +12,6 @@ import Foundation
 /// coordinator marks these unimplemented/experimental ("probably not working"), so we don't
 /// expose controls that would silently do nothing on real hardware.
 public enum SonyCommands {
-
     // MARK: - Handshake
 
     public static func buildInit() -> [UInt8] {
@@ -44,7 +43,7 @@ public enum SonyCommands {
             state.subtype,
             0x01, // fixed; the real app sends 0x00 mid-drag, 0x01 on commit
             onOff,
-            ambientFlag
+            ambientFlag,
         ]
         if state.hasWindNoiseByte {
             payload.append(0x02) // 0x02 = normal NC/ambient, 0x03 = wind-noise-reduction (not exposed in UI)
@@ -145,6 +144,7 @@ public enum SonyCommands {
     }
 
     // MARK: - Equalizer (presets)
+
     //
     // The XM6 answers the EQEBB family only for inquired type 0x04
     // (PRESET_EQ_AND_ERRORCODE) -- its own status notify in a live capture used 0x04,
@@ -211,6 +211,7 @@ public enum SonyCommands {
     }
 
     // MARK: - Listening Mode (Standard / Background Music / Cinema)
+
     //
     // AUDIO parameter family (0xe6...0xe9). Two independent on/off parameters:
     // BGM mode (inquired type 0x09 = "BGM mode and errorcode"; 0x03 on some firmware)
@@ -251,6 +252,7 @@ public enum SonyCommands {
     }
 
     // MARK: - Multipoint device list + playback source switch (frame type 0x0e)
+
     //
     // PERIPHERAL family, which rides the second message table (frame type 0x0e).
     // The device list (inquired type 0x02 = pairing device management with Bluetooth
@@ -378,6 +380,7 @@ public enum SonyCommands {
     }
 
     // MARK: - Pause when taken off
+
     //
     // GET rides the 0x26 family (subtype 0x01) but SET rides the *different* 0xf8
     // family (also subtype 0x01) -- confirmed asymmetric in the reference source.

@@ -1,6 +1,6 @@
-import SwiftUI
 import AppKit
 import SonyHeadphonesKit
+import SwiftUI
 
 /// A named equalizer curve kept by the app.
 ///

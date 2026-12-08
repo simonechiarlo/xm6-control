@@ -1,5 +1,5 @@
-import SwiftUI
 import SonyHeadphonesKit
+import SwiftUI
 
 /// The product, its name and battery at the top of the form, the way System Settings
 /// opens a Bluetooth device's page.

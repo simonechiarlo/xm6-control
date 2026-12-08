@@ -1,5 +1,5 @@
-import Testing
 @testable import SonyHeadphonesKit
+import Testing
 
 @Suite("Ambient sound control: Noise Cancelling, Ambient Sound and Off")
 struct AmbientSoundTests {
@@ -34,7 +34,7 @@ struct AmbientSoundTests {
         "69 19 01 01 02 00 0a 00 00", // ambient flag out of range
         "69 19 01 01 01 02 0a 00 00", // focus-on-voice is not a boolean
         "69 19 01 01 01 00 15 00 00", // level 21, above the maximum of 20
-        "69 19 01 01 01 00 0a 00",    // one byte short
+        "69 19 01 01 01 00 0a 00", // one byte short
     ])
     func rejectsInvalidXM6Notify(hex: String) {
         #expect(SonyCommands.decodeAmbientSound(bytes(hex)) == nil)
@@ -61,11 +61,11 @@ struct AmbientSoundTests {
     }
 
     @Test("Malformed replies are rejected", arguments: [
-        "67 16 01 01 00 00 0f",       // unknown subtype
-        "67 15 01 02 00 00 0f",       // on/off byte out of range
-        "67 15 01 01 00 05 0f",       // focus-on-voice is not a boolean
-        "67 15 01 01 00 00 15",       // level 21
-        "67 15 01 01 00",             // too short
+        "67 16 01 01 00 00 0f", // unknown subtype
+        "67 15 01 02 00 00 0f", // on/off byte out of range
+        "67 15 01 01 00 05 0f", // focus-on-voice is not a boolean
+        "67 15 01 01 00 00 15", // level 21
+        "67 15 01 01 00", // too short
         "67 15 01 01 00 00 0f 00 00", // too long for this layout
     ])
     func rejectsMalformedReplies(hex: String) {

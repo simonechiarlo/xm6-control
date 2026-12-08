@@ -1,6 +1,6 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
-import AppIntents
 import XM6Shared
 
 @main
@@ -30,7 +30,7 @@ struct SnapshotEntry: TimelineEntry {
 /// The app reloads the timeline whenever the headphones change, so a single entry
 /// with no refresh schedule is enough. Nothing polls.
 struct SnapshotProvider: TimelineProvider {
-    func placeholder(in context: Context) -> SnapshotEntry {
+    func placeholder(in _: Context) -> SnapshotEntry {
         SnapshotEntry(date: .now, snapshot: .placeholder)
     }
 
@@ -39,7 +39,7 @@ struct SnapshotProvider: TimelineProvider {
         completion(SnapshotEntry(date: .now, snapshot: snapshot))
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
+    func getTimeline(in _: Context, completion: @escaping (Timeline<SnapshotEntry>) -> Void) {
         let entry = SnapshotEntry(date: .now, snapshot: SharedStore.loadSnapshot() ?? .disconnected)
         completion(Timeline(entries: [entry], policy: .never))
     }

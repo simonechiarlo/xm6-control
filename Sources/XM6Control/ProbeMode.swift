@@ -1,6 +1,6 @@
 #if DEBUG
-import Foundation
 import AppKit
+import Foundation
 import SonyHeadphonesKit
 
 /// Hidden developer mode: `open "XM6 Control.app" --args --probe "f6 05" "26 05"`

@@ -46,13 +46,14 @@ for y in 0..<height {
         }
     }
 }
+
 guard maxX >= minX, maxY >= minY else {
     FileHandle.standardError.write("photo is fully transparent\n".data(using: .utf8)!)
     exit(1)
 }
 
-// CGImage cropping is in the image's own top-left coordinate space, which matches
-// the buffer we just scanned.
+/// CGImage cropping is in the image's own top-left coordinate space, which matches
+/// the buffer we just scanned.
 let cropped = cg.cropping(to: CGRect(
     x: minX,
     y: minY,
@@ -66,9 +67,9 @@ let cropped = cg.cropping(to: CGRect(
 /// filling the square edge to edge makes the icon look oversized next to others.
 let inset: CGFloat = 0.86
 
-// Drawn through an explicit CGContext rather than NSImage.lockFocus: on a Retina
-// display lockFocus renders at the screen's 2x backing scale, so every slice came
-// out twice the size iconutil was told it was.
+/// Drawn through an explicit CGContext rather than NSImage.lockFocus: on a Retina
+/// display lockFocus renders at the screen's 2x backing scale, so every slice came
+/// out twice the size iconutil was told it was.
 func render(side: Int) -> Data {
     let context = CGContext(
         data: nil,
@@ -99,7 +100,7 @@ func render(side: Int) -> Data {
 try? FileManager.default.removeItem(atPath: outputSet)
 try FileManager.default.createDirectory(atPath: outputSet, withIntermediateDirectories: true)
 
-// The set of names and sizes iconutil expects for a complete icon.
+/// The set of names and sizes iconutil expects for a complete icon.
 let variants: [(name: String, side: Int)] = [
     ("icon_16x16", 16), ("icon_16x16@2x", 32),
     ("icon_32x32", 32), ("icon_32x32@2x", 64),

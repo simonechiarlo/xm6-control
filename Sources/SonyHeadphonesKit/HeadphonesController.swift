@@ -1,5 +1,5 @@
-import Foundation
 import Combine
+import Foundation
 
 /// Orchestrates the connection lifecycle, the stop-and-wait sequence-number/ACK
 /// handshake, and the outbound command queue for a single Sony headset, and exposes
@@ -126,7 +126,7 @@ public final class HeadphonesController: ObservableObject {
         connectTimeoutTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 8_000_000_000)
             guard let self, !Task.isCancelled else { return }
-            self.handleConnectTimeout()
+            handleConnectTimeout()
         }
     }
 
@@ -214,7 +214,7 @@ public final class HeadphonesController: ObservableObject {
         equalizerWriteTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 120_000_000)
             guard let self, !Task.isCancelled else { return }
-            self.enqueue(SonyCommands.buildEqualizerBandsSet(bands: bands, subtype: subtype))
+            enqueue(SonyCommands.buildEqualizerBandsSet(bands: bands, subtype: subtype))
         }
     }
 
@@ -324,7 +324,7 @@ public final class HeadphonesController: ObservableObject {
         initRetryTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 1_250_000_000)
             guard let self, !Task.isCancelled else { return }
-            self.retryInitIfNeeded()
+            retryInitIfNeeded()
         }
     }
 
@@ -379,7 +379,6 @@ public final class HeadphonesController: ObservableObject {
             connectionState = .connected
             requestFullState()
             startStateTimeout()
-
         case .ambientSound(let state):
             // On the first report after connecting, apply the user's preferred startup
             // defaults: never sit in "Off" (use Noise Cancelling), and never keep an
@@ -429,9 +428,9 @@ public final class HeadphonesController: ObservableObject {
         stateTimeoutTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 6_000_000_000)
             guard let self, !Task.isCancelled else { return }
-            if self.ambientSound == nil || self.battery == nil || self.speakToChatEnabled == nil
-                || self.automaticPowerOff == nil || self.pauseWhenTakenOff == nil {
-                self.initialStateTimedOut = true
+            if ambientSound == nil || battery == nil || speakToChatEnabled == nil
+                || automaticPowerOff == nil || pauseWhenTakenOff == nil {
+                initialStateTimedOut = true
             }
         }
         startDeviceListTimeout()
@@ -442,7 +441,7 @@ public final class HeadphonesController: ObservableObject {
         deviceListTimeoutTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 6_000_000_000)
             guard let self, !Task.isCancelled else { return }
-            if self.devices == nil { self.deviceListTimedOut = true }
+            if devices == nil { deviceListTimedOut = true }
         }
     }
 
@@ -491,7 +490,7 @@ public final class HeadphonesController: ObservableObject {
         ackTimeoutTask = Task { [weak self] in
             try? await Task.sleep(nanoseconds: 3_000_000_000)
             guard let self, !Task.isCancelled else { return }
-            self.handleAckTimeout()
+            handleAckTimeout()
         }
     }
 
@@ -506,11 +505,11 @@ public final class HeadphonesController: ObservableObject {
 
 // MARK: - Demo
 
-extension HeadphonesController {
+public extension HeadphonesController {
     /// Fills in a plausible connected state with no Bluetooth at all, so the interface
     /// can be built and screenshotted without the headphones. Setters keep working
     /// optimistically; nothing is sent.
-    public func loadDemoState() {
+    func loadDemoState() {
         isDemo = true
         deviceName = "WH-1000XM6"
         protocolVersion = .v2

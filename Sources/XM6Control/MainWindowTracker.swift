@@ -1,5 +1,5 @@
-import SwiftUI
 import AppKit
+import SwiftUI
 
 /// Remembers the dashboard's window so "open the app" can mean "show the window that
 /// is already there" rather than "make another one".
@@ -41,13 +41,13 @@ final class MainWindowTracker {
 struct DashboardWindowReader: NSViewRepresentable {
     let onWindow: (NSWindow) -> Void
 
-    func makeNSView(context: Context) -> NSView {
+    func makeNSView(context _: Context) -> NSView {
         let view = NSView()
         report(from: view)
         return view
     }
 
-    func updateNSView(_ nsView: NSView, context: Context) {
+    func updateNSView(_ nsView: NSView, context _: Context) {
         report(from: nsView)
     }
 

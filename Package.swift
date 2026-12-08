@@ -1,12 +1,12 @@
 // swift-tools-version:6.2
 import PackageDescription
 
-// Every target uses the Swift 6 language mode, the default for this tools version, so
-// the compiler checks that state shared between threads is accessed safely.
+/// Every target uses the Swift 6 language mode, the default for this tools version, so
+/// the compiler checks that state shared between threads is accessed safely.
 let package = Package(
     name: "XM6Control",
     platforms: [
-        .macOS(.v26)
+        .macOS(.v26),
     ],
     products: [
         .library(name: "SonyHeadphonesKit", targets: ["SonyHeadphonesKit"]),
@@ -16,7 +16,7 @@ let package = Package(
         .target(
             name: "SonyHeadphonesKit",
             linkerSettings: [
-                .linkedFramework("IOBluetooth")
+                .linkedFramework("IOBluetooth"),
             ]
         ),
         // Snapshot and command mailbox shared by the app and its WidgetKit extension.
@@ -41,14 +41,14 @@ let package = Package(
                     "-Xlinker", "-sectcreate",
                     "-Xlinker", "__TEXT",
                     "-Xlinker", "__info_plist",
-                    "-Xlinker", "Sources/XM6Probe/Info.plist"
-                ])
+                    "-Xlinker", "Sources/XM6Probe/Info.plist",
+                ]),
             ]
         ),
         // Protocol tests (Swift Testing), no Bluetooth needed: `swift test`.
         .testTarget(
             name: "SonyHeadphonesKitTests",
             dependencies: ["SonyHeadphonesKit"]
-        )
+        ),
     ]
 )

@@ -1,5 +1,5 @@
-import SwiftUI
 import SonyHeadphonesKit
+import SwiftUI
 
 /// Set-once preferences, below the controls people open the window to change.
 struct SpeakToChatSection: View {
@@ -60,8 +60,8 @@ struct WearDetectionSection: View {
 
     var body: some View {
         Section("Wearing Detection") {
-            if controller.initialStateTimedOut
-                && (controller.pauseWhenTakenOff == nil || controller.automaticPowerOff == nil) {
+            if controller.initialStateTimedOut,
+               controller.pauseWhenTakenOff == nil || controller.automaticPowerOff == nil {
                 StateNotReportedNote()
             }
 

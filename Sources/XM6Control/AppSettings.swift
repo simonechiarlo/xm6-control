@@ -1,6 +1,6 @@
-import SwiftUI
 import AppKit
 import ServiceManagement
+import SwiftUI
 
 /// App-level preferences, as opposed to headphone settings.
 ///
@@ -72,7 +72,7 @@ final class AppSettings: ObservableObject {
     func apply(openWindowIfNeeded: Bool = false) {
         NSApp.setActivationPolicy(menuBarOnly ? .accessory : .regular)
 
-        if !menuBarOnly && openWindowIfNeeded {
+        if !menuBarOnly, openWindowIfNeeded {
             NSApp.activate(ignoringOtherApps: true)
         }
     }

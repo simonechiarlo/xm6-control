@@ -1,5 +1,5 @@
-import Testing
 @testable import SonyHeadphonesKit
+import Testing
 
 @Suite("SonyMessage: framing, escaping and checksum")
 struct SonyMessageTests {
@@ -83,9 +83,9 @@ struct SonyMessageTests {
         "",
         "3e",
         "3e 3c",
-        "3e 0c 00 00 3c",             // shorter than the 9-byte minimum
-        "0c 00 00 00 00 00 0c 3c",    // no header
-        "3e 0c 00 00 00 00 00 0c",    // no trailer
+        "3e 0c 00 00 3c", // shorter than the 9-byte minimum
+        "0c 00 00 00 00 00 0c 3c", // no header
+        "3e 0c 00 00 00 00 00 0c", // no trailer
     ])
     func rejectsMalformed(hex: String) {
         #expect(SonyMessage.decode(rawFrame: bytes(hex)) == nil)

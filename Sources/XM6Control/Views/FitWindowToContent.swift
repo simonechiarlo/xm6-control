@@ -1,5 +1,5 @@
-import SwiftUI
 import AppKit
+import SwiftUI
 
 extension View {
     /// Sizes the window to show the whole scrollable content, up to the screen height,
@@ -51,13 +51,13 @@ private struct FitWindowToContent: ViewModifier {
 private struct WindowReader: NSViewRepresentable {
     @Binding var window: NSWindow?
 
-    func makeNSView(context: Context) -> NSView {
+    func makeNSView(context _: Context) -> NSView {
         let view = NSView()
         DispatchQueue.main.async { window = view.window }
         return view
     }
 
-    func updateNSView(_ nsView: NSView, context: Context) {
+    func updateNSView(_ nsView: NSView, context _: Context) {
         if window == nil {
             DispatchQueue.main.async { window = nsView.window }
         }

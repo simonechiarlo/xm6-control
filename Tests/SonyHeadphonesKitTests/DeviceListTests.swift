@@ -1,5 +1,5 @@
-import Testing
 @testable import SonyHeadphonesKit
+import Testing
 
 @Suite("Multipoint device list and playback switching (second message table)")
 struct DeviceListTests {

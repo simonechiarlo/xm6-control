@@ -1,5 +1,5 @@
-import Testing
 @testable import SonyHeadphonesKit
+import Testing
 
 @Suite("SonyEventDecoder: routing each payload to the right decoder")
 struct EventDecoderTests {
@@ -29,7 +29,7 @@ struct EventDecoderTests {
 
     @Test("A shared opcode with a subtype that belongs to no known setting produces no event", arguments: [
         "29 01 10 00", // 0x29 with subtype 0x01 is not automatic power off
-        "f7 0c 00",    // a Speak-to-Chat reply one byte short is not pause-when-taken-off
+        "f7 0c 00", // a Speak-to-Chat reply one byte short is not pause-when-taken-off
         "f7 01 00 01", // a pause-when-taken-off subtype with four bytes is not Speak-to-Chat
         "fb 01 00 01", // Speak-to-Chat settings carry subtype 0x0c
         "e7 05 00 01", // neither Background Music (0x09, 0x03) nor Cinema (0x04)
@@ -47,10 +47,10 @@ struct EventDecoderTests {
     }
 
     @Test("Empty, unknown and malformed payloads produce no event", arguments: [
-        "",            // nothing at all
-        "99 00",       // unknown opcode
-        "23 00",       // battery reply too short
-        "f7 01",       // pause-when-taken-off reply too short
+        "", // nothing at all
+        "99 00", // unknown opcode
+        "23 00", // battery reply too short
+        "f7 01", // pause-when-taken-off reply too short
         "e7 09 00 07", // room size 0x07 doesn't exist
     ])
     func ignoresUnknownPayloads(hex: String) {

@@ -1,5 +1,5 @@
-import Testing
 @testable import SonyHeadphonesKit
+import Testing
 
 @Suite("Equalizer: presets and the 10-band custom curve")
 struct EqualizerTests {
@@ -64,9 +64,9 @@ struct EqualizerTests {
 
     @Test("Every curve the app can write reads back unchanged", arguments: [
         [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        [5, 4, 3, 1, 0, 0, 0, 0, 0, 0],      // Bass Boost
-        [-2, -1, 0, 2, 3, 3, 2, 0, -1, -1],  // Vocal
-        [0, 0, 0, 0, 0, 0, 1, 3, 4, 5],      // Treble Boost
+        [5, 4, 3, 1, 0, 0, 0, 0, 0, 0], // Bass Boost
+        [-2, -1, 0, 2, 3, 3, 2, 0, -1, -1], // Vocal
+        [0, 0, 0, 0, 0, 0, 1, 3, 4, 5], // Treble Boost
         [-6, 6, -6, 6, -6, 6, -6, 6, -6, 6], // both extremes
     ])
     func writeThenRead(bands: [Int]) {

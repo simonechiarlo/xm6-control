@@ -1,5 +1,5 @@
-import Testing
 @testable import SonyHeadphonesKit
+import Testing
 
 @Suite("Handshake, battery and the other settings")
 struct SettingsCommandsTests {

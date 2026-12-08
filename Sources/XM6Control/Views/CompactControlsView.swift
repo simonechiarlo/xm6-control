@@ -1,5 +1,5 @@
-import SwiftUI
 import SonyHeadphonesKit
+import SwiftUI
 
 /// The menu bar panel: every frequently used control, laid out like a Control
 /// Center module.
@@ -165,7 +165,7 @@ struct CompactControlsView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
-            if controller.connectionState != .connecting && controller.connectionState != .initializing {
+            if controller.connectionState != .connecting, controller.connectionState != .initializing {
                 Button("Connect") { controller.autoConnect() }
                     .buttonStyle(.glassProminent)
             }

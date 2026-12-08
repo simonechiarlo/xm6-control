@@ -1,5 +1,5 @@
-import SwiftUI
 import AppKit
+import SwiftUI
 
 /// Over-ear headphones drawn as a single fillable path, for the menu bar item.
 ///
