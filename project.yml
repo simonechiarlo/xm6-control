@@ -13,7 +13,11 @@ settings:
     CODE_SIGN_IDENTITY: "-"
     CODE_SIGN_STYLE: Manual
     DEVELOPMENT_TEAM: ""
-    ENABLE_HARDENED_RUNTIME: NO
+    ENABLE_HARDENED_RUNTIME: YES
+    # Debug builds otherwise move the code into a separate "<name>.debug.dylib" for
+    # SwiftUI previews. With the Hardened Runtime, library validation refuses to load
+    # that ad-hoc-signed library, and the Debug app crashes at launch.
+    ENABLE_DEBUG_DYLIB: NO
     MARKETING_VERSION: "2.0"
     CURRENT_PROJECT_VERSION: "16"
 targets:

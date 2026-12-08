@@ -10,6 +10,14 @@
 # signing identity named "XM6Dev" exists (self-signed code-signing certificate from
 # Keychain Access) it is used, so macOS keeps the Bluetooth grant across rebuilds;
 # otherwise the bundle is signed ad hoc.
+#
+# Both the extension and the app are signed with the Hardened Runtime (--options
+# runtime). Without it, another process could launch the app with DYLD_INSERT_LIBRARIES,
+# or attach to it, and run its own code under the app's Bluetooth permission. The
+# runtime also enforces library validation, which an ad-hoc signature passes only
+# because the bundle loads nothing but system libraries: the Swift packages are linked
+# statically, and Debug builds keep their code in the executable (ENABLE_DEBUG_DYLIB
+# in project.yml).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -63,8 +71,9 @@ else
 fi
 # Inside out: the extension first, then the app that seals it.
 xattr -cr "${APP_DIR}" 2>/dev/null || true
-codesign --force --sign "${IDENTITY}" --entitlements Config/XM6Widget.entitlements "${APPEX}"
-codesign --force --sign "${IDENTITY}" "${APP_DIR}"
+codesign --force --options runtime --sign "${IDENTITY}" \
+    --entitlements Config/XM6Widget.entitlements "${APPEX}"
+codesign --force --options runtime --sign "${IDENTITY}" "${APP_DIR}"
 
 echo "==> Done: ${APP_DIR}"
 echo "    Install with: ditto \"${APP_DIR}\" \"/Applications/${APP_NAME}.app\""

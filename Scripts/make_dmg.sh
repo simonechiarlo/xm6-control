@@ -47,9 +47,11 @@ xattr -cr "${APP_COPY}" 2>/dev/null || true
 if ! security find-identity -p codesigning 2>/dev/null | grep -q "\"${SIGN_IDENTITY}\""; then
     SIGN_IDENTITY="-"
 fi
-codesign --force --sign "${SIGN_IDENTITY}" --entitlements Config/XM6Widget.entitlements \
-    "${APP_COPY}/Contents/PlugIns/XM6Widget.appex"
-codesign --force --sign "${SIGN_IDENTITY}" "${APP_COPY}"
+# Same Hardened Runtime signing as build_app.sh: --force replaces the signature, and the
+# runtime flag would be lost without --options runtime.
+codesign --force --options runtime --sign "${SIGN_IDENTITY}" \
+    --entitlements Config/XM6Widget.entitlements "${APP_COPY}/Contents/PlugIns/XM6Widget.appex"
+codesign --force --options runtime --sign "${SIGN_IDENTITY}" "${APP_COPY}"
 # The check Gatekeeper effectively applies to a download. Refuse to package a copy
 # that would fail it.
 codesign --verify --deep --strict "${APP_COPY}"
