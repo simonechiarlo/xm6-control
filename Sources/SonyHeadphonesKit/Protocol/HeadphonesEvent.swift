@@ -1,7 +1,7 @@
 import Foundation
 
 /// A decoded, high-level event produced from an incoming COMMAND_1/COMMAND_2 payload.
-public enum HeadphonesEvent: Sendable {
+public enum HeadphonesEvent: Equatable, Sendable {
     case protocolInfo(ProtocolVersion)
     case ambientSound(AmbientSoundState)
     case battery(BatteryStatus)

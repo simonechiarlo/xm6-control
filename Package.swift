@@ -46,6 +46,12 @@ let package = Package(
                     "-Xlinker", "Sources/XM6Probe/Info.plist"
                 ])
             ]
+        ),
+        // Protocol tests (Swift Testing), no Bluetooth needed: `swift test`. Unlike the
+        // targets above, they already use the package's default Swift 6 language mode.
+        .testTarget(
+            name: "SonyHeadphonesKitTests",
+            dependencies: ["SonyHeadphonesKit"]
         )
     ]
 )

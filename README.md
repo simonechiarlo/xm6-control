@@ -128,6 +128,14 @@ The XM6 speaks Sony's proprietary MDR protocol over RFCOMM (service UUID `96CC20
 
 Turn on **Write protocol log** in Settings to capture a hex transcript of every frame at `~/Library/Application Support/XM6 Control/protocol.log`. That transcript is what makes adding features or supporting new firmware practical.
 
+### Tests
+
+`Tests/SonyHeadphonesKitTests` covers the protocol layer without Bluetooth: framing, escaping and checksum, frame reassembly (including the 8 KB cap on an incomplete frame), and every payload builder and decoder. Where a byte sequence was captured from a live WH-1000XM6, the tests use it as is. Run them with:
+
+```sh
+swift test
+```
+
 ## Troubleshooting
 
 | Symptom | Fix |
