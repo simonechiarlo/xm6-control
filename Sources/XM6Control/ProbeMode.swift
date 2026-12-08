@@ -33,14 +33,13 @@ enum ProbeMode {
         let logURL = FileManager.default
             .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("XM6 Control/probe.log")
-        try? "=== probe \(Date()) ===\n".data(using: .utf8)?.write(to: logURL)
+        try? Data("=== probe \(Date()) ===\n".utf8).write(to: logURL)
 
         func emit(_ line: String) {
-            if let handle = try? FileHandle(forWritingTo: logURL),
-               let data = (line + "\n").data(using: .utf8) {
+            if let handle = try? FileHandle(forWritingTo: logURL) {
                 defer { try? handle.close() }
                 _ = try? handle.seekToEnd()
-                try? handle.write(contentsOf: data)
+                try? handle.write(contentsOf: Data((line + "\n").utf8))
             }
         }
 

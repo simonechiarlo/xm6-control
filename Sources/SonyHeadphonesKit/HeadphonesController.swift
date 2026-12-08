@@ -91,7 +91,8 @@ public final class HeadphonesController: ObservableObject {
         if let match = RFCOMMConnection.findLikelyXM6() {
             connect(toAddress: match.id, name: match.name)
         } else {
-            lastError = "Couldn't find a paired \u{201c}WH-1000XM6\u{201d}. Pair it in System Settings \u{2192} Bluetooth first, or pick it from the list below."
+            lastError = "Couldn't find a paired \u{201c}WH-1000XM6\u{201d}. "
+                + "Pair it in System Settings \u{2192} Bluetooth first, or pick it from the list below."
             connectionState = .failed(lastError ?? "")
         }
     }

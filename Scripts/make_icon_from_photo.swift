@@ -14,7 +14,7 @@ let outputSet = ".build/AppIcon.iconset"
 
 guard let photo = NSImage(contentsOfFile: photoPath),
       let cg = photo.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
-    FileHandle.standardError.write("no photo at \(photoPath)\n".data(using: .utf8)!)
+    FileHandle.standardError.write(Data("no photo at \(photoPath)\n".utf8))
     exit(1)
 }
 
@@ -36,19 +36,17 @@ context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
 
 var minX = width, minY = height, maxX = -1, maxY = -1
 for y in 0..<height {
-    for x in 0..<width {
-        // Ignore near-transparent edge pixels so antialiasing doesn't defeat the trim.
-        if pixels[(y * width + x) * 4 + 3] > 12 {
-            if x < minX { minX = x }
-            if x > maxX { maxX = x }
-            if y < minY { minY = y }
-            if y > maxY { maxY = y }
-        }
+    // Ignore near-transparent edge pixels so antialiasing doesn't defeat the trim.
+    for x in 0..<width where pixels[(y * width + x) * 4 + 3] > 12 {
+        if x < minX { minX = x }
+        if x > maxX { maxX = x }
+        if y < minY { minY = y }
+        if y > maxY { maxY = y }
     }
 }
 
 guard maxX >= minX, maxY >= minY else {
-    FileHandle.standardError.write("photo is fully transparent\n".data(using: .utf8)!)
+    FileHandle.standardError.write(Data("photo is fully transparent\n".utf8))
     exit(1)
 }
 
