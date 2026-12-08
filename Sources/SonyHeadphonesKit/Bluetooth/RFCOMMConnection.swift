@@ -21,6 +21,10 @@ public struct PairedDeviceInfo: Identifiable, Equatable, Sendable {
 /// look up the vendor service UUID on the already-paired device, read back the RFCOMM
 /// channel ID from the SDP record, then open that channel directly. There is no fixed
 /// channel number -- it's assigned by the headset and must be discovered per-connection.
+///
+/// Main thread only: IOBluetooth delivers its callbacks on the run loop of the thread
+/// that started the connection, and every call into this class hops to the main queue.
+@MainActor
 public final class RFCOMMConnection: NSObject {
     public static let serviceUUIDv1 = "96CC203E-5068-46AD-B32D-E316F5E069BA"
     public static let serviceUUIDv2 = "956C7B26-D49A-4BA8-B03F-B17D393CB6E2"
@@ -209,7 +213,9 @@ extension RFCOMMConnection {
 
 // MARK: - IOBluetoothRFCOMMChannelDelegate
 
-extension RFCOMMConnection: IOBluetoothRFCOMMChannelDelegate {
+// IOBluetooth predates Swift concurrency and doesn't say which thread calls the
+// delegate. It's the main thread here, and @preconcurrency checks that at run time.
+extension RFCOMMConnection: @preconcurrency IOBluetoothRFCOMMChannelDelegate {
     public func rfcommChannelOpenComplete(_ rfcommChannel: IOBluetoothRFCOMMChannel!, status error: IOReturn) {
         guard rfcommChannel === channel else { return } // stale channel from an old attempt
         guard error == kIOReturnSuccess else {

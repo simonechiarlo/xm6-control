@@ -10,7 +10,9 @@ import Foundation
 public enum SharedStore {
     public static let widgetKind = "XM6HeadphonesWidget"
 
-    private static let commandNotification = "cloud.smolstuff.xm6control.widget-command" as CFString
+    /// Kept as a String, which is safe to share between threads, and bridged to a
+    /// CFString where Core Foundation needs one.
+    private static let commandNotification = "cloud.smolstuff.xm6control.widget-command"
 
     /// The real home folder: inside the widget's sandbox `NSHomeDirectory()` points at
     /// its container, which the app can't see.
@@ -36,7 +38,7 @@ public enum SharedStore {
         write(command, to: "command.json")
         CFNotificationCenterPostNotification(
             CFNotificationCenterGetDarwinNotifyCenter(),
-            CFNotificationName(commandNotification),
+            CFNotificationName(commandNotification as CFString),
             nil, nil, true
         )
     }
@@ -63,7 +65,7 @@ public enum SharedStore {
                 let handler = Unmanaged<HandlerBox>.fromOpaque(observer).takeUnretainedValue().handler
                 DispatchQueue.main.async(execute: handler)
             },
-            commandNotification,
+            commandNotification as CFString,
             nil,
             .deliverImmediately
         )

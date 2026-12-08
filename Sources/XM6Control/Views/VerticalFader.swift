@@ -55,6 +55,8 @@ struct VerticalFader: NSViewRepresentable {
         Coordinator(onChange: onChange)
     }
 
+    /// The slider's target-action calls arrive on the main thread, like all AppKit events.
+    @MainActor
     final class Coordinator: NSObject {
         var onChange: (Int) -> Void
 
