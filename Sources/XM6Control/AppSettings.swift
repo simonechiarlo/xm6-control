@@ -1,8 +1,10 @@
 import AppKit
 import ServiceManagement
+import SonyHeadphonesKit
 import SwiftUI
 
-/// App-level preferences, as opposed to headphone settings.
+/// The app's own preferences, as opposed to the settings stored on the headphones.
+/// They live in UserDefaults; the headphones kit never reads or writes them itself.
 ///
 /// The menu-bar-only mode is applied at runtime rather than through `LSUIElement`
 /// in the bundle: an `LSUIElement` app can never show a Dock icon or open a window
@@ -11,6 +13,8 @@ import SwiftUI
 @MainActor
 final class AppSettings: ObservableObject {
     private static let menuBarOnlyKey = "menuBarOnly"
+    /// The key the kit itself used before, so an existing choice carries over.
+    private static let protocolLoggingKey = "protocolLoggingEnabled"
 
     /// `true` runs as a menu bar accessory: no Dock icon, no app-switcher entry, the
     /// menu bar panel is the whole interface. `false` is a normal Mac app.
@@ -21,6 +25,17 @@ final class AppSettings: ObservableObject {
             apply(openWindowIfNeeded: true)
         }
     }
+
+    /// Whether the headphones session writes every frame to protocol.log.
+    @Published var protocolLoggingEnabled: Bool {
+        didSet {
+            UserDefaults.standard.set(protocolLoggingEnabled, forKey: Self.protocolLoggingKey)
+            controller?.protocolLoggingEnabled = protocolLoggingEnabled
+        }
+    }
+
+    /// The controller the headphone-related preferences are handed to; see `bind(to:)`.
+    private weak var controller: HeadphonesController?
 
     /// Whether macOS starts the app at login. The system owns this (the person can
     /// also change it in System Settings → General → Login Items), so it is read
@@ -36,6 +51,7 @@ final class AppSettings: ObservableObject {
 
     init() {
         menuBarOnly = UserDefaults.standard.bool(forKey: Self.menuBarOnlyKey)
+        protocolLoggingEnabled = UserDefaults.standard.bool(forKey: Self.protocolLoggingKey)
         refreshLaunchAtLogin()
         // Pick up a change made in System Settings while the app was in the background.
         activeObserver = NotificationCenter.default.addObserver(
@@ -43,6 +59,13 @@ final class AppSettings: ObservableObject {
         ) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshLaunchAtLogin() }
         }
+    }
+
+    /// Hands the preferences that concern the headphones to the controller, now and
+    /// whenever they change.
+    func bind(to controller: HeadphonesController) {
+        self.controller = controller
+        controller.protocolLoggingEnabled = protocolLoggingEnabled
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {

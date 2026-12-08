@@ -49,7 +49,7 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("Write protocol log", isOn: $controller.protocolLoggingEnabled)
+                Toggle("Write protocol log", isOn: $settings.protocolLoggingEnabled)
                 LabeledContent("Protocol", value: protocolText)
             } header: {
                 Text("Diagnostics")

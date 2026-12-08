@@ -40,12 +40,10 @@ public final class HeadphonesController: ObservableObject {
     /// never answer it, while every other setting arrives fine.
     @Published public private(set) var deviceListTimedOut = false
 
-    /// Persists across launches; when off, the protocol log does zero disk I/O.
-    @Published public var protocolLoggingEnabled: Bool {
-        didSet {
-            UserDefaults.standard.set(protocolLoggingEnabled, forKey: "protocolLoggingEnabled")
-            protocolLog.isEnabled = protocolLoggingEnabled
-        }
+    /// Whether every frame is written to protocol.log. Off by default, and off means no
+    /// disk I/O at all. Remembering the choice between launches is up to the app.
+    @Published public var protocolLoggingEnabled = false {
+        didSet { protocolLog.isEnabled = protocolLoggingEnabled }
     }
 
     private let connection = RFCOMMConnection()
@@ -68,8 +66,6 @@ public final class HeadphonesController: ObservableObject {
     private var deviceListTimeoutTask: Task<Void, Never>?
 
     public init() {
-        protocolLoggingEnabled = UserDefaults.standard.bool(forKey: "protocolLoggingEnabled")
-        protocolLog.isEnabled = protocolLoggingEnabled
         connection.onEvent = { [weak self] event in
             guard let self else { return }
             Task { @MainActor in

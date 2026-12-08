@@ -15,13 +15,16 @@ struct XM6ControlApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var profiles = EqualizerProfileStore()
     @StateObject private var controller: HeadphonesController
-    @StateObject private var settings = AppSettings()
+    @StateObject private var settings: AppSettings
     private let widgetBridge: WidgetBridge
 
     init() {
         NSWindow.allowsAutomaticWindowTabbing = false
         let controller = HeadphonesController()
         _controller = StateObject(wrappedValue: controller)
+        let settings = AppSettings()
+        settings.bind(to: controller)
+        _settings = StateObject(wrappedValue: settings)
         widgetBridge = WidgetBridge(controller: controller)
 
         // `--demo` fills in a connected state without Bluetooth, for working on the
