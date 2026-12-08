@@ -4,6 +4,8 @@
 
 > Sony ships its Sound Connect companion app for iOS and Android, but not for macOS. This project fills that gap with a first-class Mac experience: a Liquid Glass interface, a menu bar panel, and a WidgetKit widget for the desktop and Notification Center, all speaking Sony's native headphone protocol over Bluetooth RFCOMM.
 
+Based on [ruimartins23/xm6-control](https://github.com/ruimartins23/xm6-control), with the redesign and widget from [PR #6](https://github.com/ruimartins23/xm6-control/pull/6) by [yelloduxx](https://github.com/yelloduxx). See [Acknowledgements](#acknowledgements).
+
 <p align="center">
   <img src="docs/screenshot.png" alt="XM6 Control dashboard showing ambient sound control, listening mode, equalizer, speak-to-chat and wearing detection" width="450">
 </p>
@@ -164,7 +166,9 @@ This is a quirk of how the link is negotiated, not something the app can repair 
 
 ## Acknowledgements
 
-This project stands on the shoulders of the open-source Sony reverse-engineering community:
+This project is based on [xm6-control](https://github.com/ruimartins23/xm6-control) by [ruimartins23](https://github.com/ruimartins23), released under the MIT License. It includes the macOS 26 redesign and the WidgetKit widget contributed by [yelloduxx](https://github.com/yelloduxx) in [ruimartins23/xm6-control#6](https://github.com/ruimartins23/xm6-control/pull/6). Thanks to both, and to everyone who contributed to the original project.
+
+The original project in turn stands on the shoulders of the open-source Sony reverse-engineering community:
 
 - [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge), the most battle-tested implementation of the Sony MDR protocol
 - [SonyHeadphonesClient](https://github.com/Plutoberth/SonyHeadphonesClient) and the [mos9527 fork](https://github.com/mos9527/SonyHeadphonesClient), whose XM6 support documented the new-generation command families
