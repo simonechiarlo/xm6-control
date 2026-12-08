@@ -46,6 +46,23 @@ public final class HeadphonesController: ObservableObject {
         didSet { protocolLog.isEnabled = protocolLoggingEnabled }
     }
 
+    /// Whether to adjust the noise control the headphones report right after
+    /// connecting: noise control Off becomes Noise Cancelling, and an Ambient Sound
+    /// level of 0 becomes 15. Only that first report is adjusted; later ones, such as
+    /// changes made on the headphones themselves, are shown as they are. Off by
+    /// default, so the kit changes nothing it wasn't asked to; the app turns it on
+    /// from its settings.
+    public var appliesConnectDefaults = false
+
+    /// The state the first report after connecting becomes when `appliesConnectDefaults`
+    /// is on. Equal to `state` when nothing needs changing.
+    nonisolated static func adjustedForConnect(_ state: AmbientSoundState) -> AmbientSoundState {
+        var adjusted = state
+        if adjusted.mode == .off { adjusted.mode = .noiseCancelling }
+        if adjusted.level == 0 { adjusted.level = 15 }
+        return adjusted
+    }
+
     private let connection = RFCOMMConnection()
     private let frameParser = FrameParser()
     private let protocolLog = ProtocolLog()
@@ -61,7 +78,7 @@ public final class HeadphonesController: ObservableObject {
     private var initRetryCount = 0
     private var connectRetryCount = 0
     private var connectTarget: (address: String, name: String?)?
-    private var didApplyConnectDefaults = false
+    private var handledFirstAmbientReport = false
     private var isDemo = false
     private var deviceListTimeoutTask: Task<Void, Never>?
 
@@ -261,7 +278,7 @@ public final class HeadphonesController: ObservableObject {
         connectTimeoutTask?.cancel()
         equalizerWriteTask?.cancel()
         initRetryCount = 0
-        didApplyConnectDefaults = false
+        handledFirstAmbientReport = false
         initialStateTimedOut = false
         deviceListTimedOut = false
         deviceListTimeoutTask?.cancel()
@@ -377,17 +394,15 @@ public final class HeadphonesController: ObservableObject {
             requestFullState()
             startStateTimeout()
         case .ambientSound(let state):
-            // On the first report after connecting, apply the user's preferred startup
-            // defaults: never sit in "Off" (use Noise Cancelling), and never keep an
-            // ambient level of 0 (use 15). Later reports (e.g. changes made on the
-            // headphones themselves) are mirrored untouched.
-            if !didApplyConnectDefaults {
-                didApplyConnectDefaults = true
-                var desired = state
-                if desired.mode == .off { desired.mode = .noiseCancelling }
-                if desired.level == 0 { desired.level = 15 }
-                if desired != state {
-                    setAmbientSound(desired)
+            // Only the first report after connecting may be adjusted, and only when
+            // appliesConnectDefaults is on. Later reports, such as changes made on the
+            // headphones themselves, are mirrored untouched.
+            let isFirstReport = !handledFirstAmbientReport
+            handledFirstAmbientReport = true
+            if isFirstReport, appliesConnectDefaults {
+                let adjusted = Self.adjustedForConnect(state)
+                if adjusted != state {
+                    setAmbientSound(adjusted)
                     return
                 }
             }

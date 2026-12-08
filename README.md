@@ -69,6 +69,10 @@ If you would rather it stay out of the way entirely, turn on **Show only in the 
 
 Use **Save Current…** in Sound to save the curve reported by the headphones. Click a profile to apply it, or use its menu to rename, update or delete it. Profiles are stored on this Mac and can also be applied from the menu bar equalizer menu. Applying one replaces the headphones' single custom curve. Bass Boost, Vocal and Treble Boost are included as starting points.
 
+### Noise control when connecting
+
+When the headphones connect with noise control off, XM6 Control switches them to Noise Cancelling, and it raises an Ambient Sound level of 0 to 15. Only that first report is adjusted: changes made on the headphones afterwards are left alone. Turn off **Turn on noise control when connecting** in Settings (⌘,) to keep the headphones exactly as they connect.
+
 ### Widget
 
 <p align="center">

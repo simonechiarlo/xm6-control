@@ -15,6 +15,7 @@ final class AppSettings: ObservableObject {
     private static let menuBarOnlyKey = "menuBarOnly"
     /// The key the kit itself used before, so an existing choice carries over.
     private static let protocolLoggingKey = "protocolLoggingEnabled"
+    private static let appliesConnectDefaultsKey = "appliesConnectDefaults"
 
     /// `true` runs as a menu bar accessory: no Dock icon, no app-switcher entry, the
     /// menu bar panel is the whole interface. `false` is a normal Mac app.
@@ -31,6 +32,16 @@ final class AppSettings: ObservableObject {
         didSet {
             UserDefaults.standard.set(protocolLoggingEnabled, forKey: Self.protocolLoggingKey)
             controller?.protocolLoggingEnabled = protocolLoggingEnabled
+        }
+    }
+
+    /// Whether noise control Off, or an Ambient Sound level of 0, is corrected when the
+    /// headphones connect (`HeadphonesController.appliesConnectDefaults`). On unless
+    /// turned off, which is how the app always behaved before this was a setting.
+    @Published var appliesConnectDefaults: Bool {
+        didSet {
+            UserDefaults.standard.set(appliesConnectDefaults, forKey: Self.appliesConnectDefaultsKey)
+            controller?.appliesConnectDefaults = appliesConnectDefaults
         }
     }
 
@@ -52,6 +63,7 @@ final class AppSettings: ObservableObject {
     init() {
         menuBarOnly = UserDefaults.standard.bool(forKey: Self.menuBarOnlyKey)
         protocolLoggingEnabled = UserDefaults.standard.bool(forKey: Self.protocolLoggingKey)
+        appliesConnectDefaults = UserDefaults.standard.object(forKey: Self.appliesConnectDefaultsKey) as? Bool ?? true
         refreshLaunchAtLogin()
         // Pick up a change made in System Settings while the app was in the background.
         activeObserver = NotificationCenter.default.addObserver(
@@ -66,6 +78,7 @@ final class AppSettings: ObservableObject {
     func bind(to controller: HeadphonesController) {
         self.controller = controller
         controller.protocolLoggingEnabled = protocolLoggingEnabled
+        controller.appliesConnectDefaults = appliesConnectDefaults
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {

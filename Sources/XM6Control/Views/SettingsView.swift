@@ -38,6 +38,14 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Turn on noise control when connecting", isOn: $settings.appliesConnectDefaults)
+            } header: {
+                Text("Headphones")
+            } footer: {
+                Text("If the headphones connect with noise control off, switch them to Noise Cancelling, and raise an Ambient Sound level of 0 to 15.")
+            }
+
+            Section {
                 LabeledContent("Desktop & Notification Center") {
                     Text("Edit Widgets\u{2026}, then XM6 Control")
                         .foregroundStyle(.secondary)
