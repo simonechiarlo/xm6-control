@@ -1,3 +1,4 @@
+#if DEBUG
 import Foundation
 import AppKit
 import SonyHeadphonesKit
@@ -7,6 +8,7 @@ import SonyHeadphonesKit
 /// to `~/Library/Application Support/XM6 Control/probe.log`, then quits.
 /// Prefix a payload with "t2:" to send it on the second message table (0x0e).
 /// Runs inside the app (not a bare CLI) so the Bluetooth privacy grant applies.
+/// Debug builds only (`./Scripts/build_app.sh Debug`): see the stub below.
 @MainActor
 enum ProbeMode {
     private(set) static var active = false
@@ -78,3 +80,16 @@ enum ProbeMode {
         }
     }
 }
+
+#else
+
+/// Release builds leave the probe out. It runs under the app's Bluetooth permission,
+/// so in a shipped app any local process could launch it with `--probe` and send
+/// arbitrary bytes to the headphones. This stub keeps the call sites unchanged.
+@MainActor
+enum ProbeMode {
+    static let active = false
+    static func runIfRequested() {}
+}
+
+#endif
