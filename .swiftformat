@@ -1,0 +1,26 @@
+# SwiftFormat settings (https://github.com/nicklockwood/SwiftFormat).
+# ./Scripts/lint.sh checks the code against them; ./Scripts/lint.sh --fix applies them.
+# The options keep the style the code was already written in.
+
+--swift-version 6.2
+--exclude .build,dist,XM6Control.xcodeproj
+
+# Hex in lowercase, as in the protocol log: 0x3e rather than 0x3E.
+--hex-literal-case lowercase
+# case .setNoiseMode(let mode) rather than case let .setNoiseMode(mode).
+--pattern-let inline
+# 0..<count rather than 0 ..< count.
+--ranges no-space
+# The code inside a whole-file #if DEBUG stays at the top level.
+--ifdef no-indent
+# Trailing commas in multi-line collection literals, not in argument lists.
+--trailing-commas collections-only
+
+# Keep @Test("Readable description") rather than renaming test functions.
+--disable swiftTestingTestCaseNames
+# Keep the explicit return in switch cases and one-line bodies.
+--disable redundantReturn
+# Keep the opening brace of a multi-line if or guard on the condition's last line.
+--disable wrapMultilineStatementBraces
+# Keep each validation step of a decoder in its own guard.
+--disable repeatedGuard

@@ -1,0 +1,36 @@
+# SwiftLint settings (https://github.com/realm/SwiftLint).
+# ./Scripts/lint.sh runs it with --strict, so any warning fails the check, in CI too.
+
+included:
+  - Package.swift
+  - Sources
+  - Tests
+  - Scripts
+excluded:
+  - .build
+
+disabled_rules:
+  # SwiftFormat decides about trailing commas (multi-line collections get one).
+  - trailing_comma
+
+identifier_name:
+  # Short names are fine in short scopes: i for an index, b for a byte, s for a scale.
+  min_length: 1
+
+line_length:
+  warning: 160
+  error: 200
+  ignores_urls: true
+
+# Size limits with headroom over today's largest files and types, so they flag
+# runaway growth rather than demand a split now.
+file_length:
+  warning: 600
+type_body_length:
+  warning: 450
+function_body_length:
+  warning: 80
+cyclomatic_complexity:
+  # A switch over every case of an enum stays simple however many cases it has.
+  ignores_case_statements: true
+  warning: 15
