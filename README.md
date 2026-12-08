@@ -134,7 +134,7 @@ Turn on **Write protocol log** in Settings to capture a hex transcript of every 
 
 ### Tests
 
-`Tests/SonyHeadphonesKitTests` covers the protocol layer without Bluetooth: framing, escaping and checksum, frame reassembly (including the 8 KB cap on an incomplete frame), and every payload builder and decoder. Where a byte sequence was captured from a live WH-1000XM6, the tests use it as is. Run them with:
+`Tests/SonyHeadphonesKitTests` covers the protocol layer without Bluetooth: framing, escaping and checksum, frame reassembly (including the 8 KB cap on an incomplete frame), and every payload builder and decoder. Where a byte sequence was captured from a live WH-1000XM6, the tests use it as is. `Tests/XM6ControlTests` covers app logic that needs neither a window nor the headphones, such as the mapping between the kit's enums and the widget's. Run them all with:
 
 ```sh
 swift test

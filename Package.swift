@@ -50,5 +50,10 @@ let package = Package(
             name: "SonyHeadphonesKitTests",
             dependencies: ["SonyHeadphonesKit"]
         ),
+        // Tests of app logic that needs neither a window nor the headphones.
+        .testTarget(
+            name: "XM6ControlTests",
+            dependencies: ["XM6Control", "SonyHeadphonesKit", "XM6Shared"]
+        ),
     ]
 )

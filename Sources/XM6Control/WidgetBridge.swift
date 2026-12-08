@@ -66,12 +66,12 @@ final class WidgetBridge {
         switch command {
         case .setNoiseMode(let mode):
             var state = controller.ambientSound ?? AmbientSoundState()
-            state.mode = AmbientSoundMode(mode)
+            state.mode = mode.kitValue
             controller.setAmbientSound(state)
         case .setListeningMode(let mode):
-            controller.setListeningMode(ListeningMode(mode))
+            controller.setListeningMode(mode.kitValue)
         case .setEqualizer(let preset):
-            controller.setEqualizerPreset(EqualizerPreset(preset))
+            controller.setEqualizerPreset(preset.kitValue)
         }
     }
 
@@ -93,7 +93,30 @@ final class WidgetBridge {
     }
 }
 
-extension NoiseMode {
+// MARK: - The widget's mirrors of the kit's enums
+
+/// A widget enum that mirrors one of the kit's case for case. The widget keeps its own
+/// copies so that it doesn't have to link the Bluetooth kit.
+///
+/// Each pair is spelled out once, from the kit's side, so the compiler flags a case
+/// added there. The other direction is looked up from that same mapping, so the two
+/// can't disagree.
+protocol KitEnumMirror: CaseIterable, Equatable {
+    associatedtype KitEnum: CaseIterable, Equatable
+    init(_ kitValue: KitEnum)
+}
+
+extension KitEnumMirror {
+    /// The kit's case that this one mirrors.
+    var kitValue: KitEnum {
+        guard let match = KitEnum.allCases.first(where: { Self($0) == self }) else {
+            preconditionFailure("\(Self.self).\(self) has no counterpart in \(KitEnum.self)")
+        }
+        return match
+    }
+}
+
+extension NoiseMode: KitEnumMirror {
     init(_ mode: AmbientSoundMode) {
         switch mode {
         case .noiseCancelling: self = .noiseCancelling
@@ -103,17 +126,7 @@ extension NoiseMode {
     }
 }
 
-extension AmbientSoundMode {
-    init(_ mode: NoiseMode) {
-        switch mode {
-        case .noiseCancelling: self = .noiseCancelling
-        case .ambientSound: self = .ambientSound
-        case .off: self = .off
-        }
-    }
-}
-
-extension ListeningModeOption {
+extension ListeningModeOption: KitEnumMirror {
     init(_ mode: ListeningMode) {
         switch mode {
         case .standard: self = .standard
@@ -123,32 +136,9 @@ extension ListeningModeOption {
     }
 }
 
-extension ListeningMode {
-    init(_ mode: ListeningModeOption) {
-        switch mode {
-        case .standard: self = .standard
-        case .backgroundMusic: self = .backgroundMusic
-        case .cinema: self = .cinema
-        }
-    }
-}
-
-extension EqualizerOption {
+extension EqualizerOption: KitEnumMirror {
     init(_ preset: EqualizerPreset) {
         switch preset {
-        case .off: self = .off
-        case .heavy: self = .heavy
-        case .clear: self = .clear
-        case .hard: self = .hard
-        case .soft: self = .soft
-        case .custom: self = .custom
-        }
-    }
-}
-
-extension EqualizerPreset {
-    init(_ option: EqualizerOption) {
-        switch option {
         case .off: self = .off
         case .heavy: self = .heavy
         case .clear: self = .clear
