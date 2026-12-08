@@ -113,17 +113,24 @@ Sources/
 │   │   ├── FrameParser.swift   #   Streaming frame reassembly
 │   │   ├── Opcodes.swift       #   Command opcode tables (both message tables)
 │   │   ├── Commands.swift      #   Payload builders + validating decoders
-│   │   └── HeadphonesEvent.swift # Typed events from raw payloads
+│   │   ├── HeadphonesEvent.swift # Typed events from raw payloads
+│   │   └── Hex.swift           #   Bytes as hex text, for the log and the probes
 │   ├── Models/                 #   AmbientSoundState, EqualizerPreset, ...
-│   ├── RFCOMMConnection.swift  #   IOBluetooth RFCOMM channel management
+│   ├── Bluetooth/
+│   │   └── RFCOMMConnection.swift # IOBluetooth RFCOMM channel management
 │   ├── HeadphonesController.swift # Session orchestration, ACK/sequence, state
 │   └── ProtocolLog.swift       #   Optional hex-dump debug log
 ├── XM6Shared/                  # State and commands shared by the app and the widget
 ├── XM6Control/                 # SwiftUI app
 │   ├── XM6ControlApp.swift     #   Main window + menu bar extra + Settings
+│   ├── AppSettings.swift       #   The app's own preferences
 │   ├── WidgetBridge.swift      #   Publishes state to the widget, runs its commands
 │   └── Views/                  #   Dashboard sections, menu bar panel, Settings
-└── XM6Widget/                  # WidgetKit extension (built by xcodebuild via project.yml)
+├── XM6Widget/                  # WidgetKit extension (built by xcodebuild via project.yml)
+└── XM6Probe/                   # Developer tool: sends raw payloads, prints replies
+Tests/
+├── SonyHeadphonesKitTests/     # Protocol tests
+└── XM6ControlTests/            # App logic tests
 ```
 
 ### Protocol notes
