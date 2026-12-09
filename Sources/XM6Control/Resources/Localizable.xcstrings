@@ -826,6 +826,16 @@
         }
       }
     },
+    "Show the menu bar icon only while connected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra l’icona nella barra dei menu solo con le cuffie connesse"
+          }
+        }
+      }
+    },
     "Sony v1" : {
       "shouldTranslate" : false
     },
@@ -908,6 +918,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le cuffie non hanno comunicato i dispositivi connessi. Succede quando la connessione a due dispositivi è disattivata."
+          }
+        }
+      }
+    },
+    "The icon appears while the headphones are connected. Otherwise, open XM6 Control from Applications or Spotlight." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’icona compare mentre le cuffie sono connesse. Altrimenti, apri XM6 Control da Applicazioni o da Spotlight."
           }
         }
       }

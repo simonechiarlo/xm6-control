@@ -38,6 +38,12 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Show the menu bar icon only while connected", isOn: $settings.menuBarIconOnlyWhenConnected)
+            } footer: {
+                Text("The icon appears while the headphones are connected. Otherwise, open XM6 Control from Applications or Spotlight.")
+            }
+
+            Section {
                 Toggle("Turn on noise control when connecting", isOn: $settings.appliesConnectDefaults)
             } header: {
                 Text("Headphones")

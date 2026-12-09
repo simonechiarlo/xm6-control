@@ -29,7 +29,7 @@ Based on [ruimartins23/xm6-control](https://github.com/ruimartins23/xm6-control)
 | Wearing detection (pause when taken off) | ✅ |
 | Automatic power off | ✅ |
 | Menu bar quick controls | ✅ full control without opening the app |
-| Automatic connection | ✅ connects when the headphones connect to the Mac |
+| Automatic connection | ✅ connects when the headphones connect to the Mac; the menu bar icon comes and goes with them |
 | Desktop & Notification Center widget | ✅ WidgetKit, small, medium and large: battery, noise control, listening mode and equalizer |
 | Menu-bar-only mode | ✅ optional, hides the Dock icon; on by choice, not by default |
 | Light and dark appearance | ✅ every surface tone resolves per system appearance |
@@ -62,11 +62,11 @@ On first launch macOS asks for Bluetooth permission. Click **Allow**. Make sure 
   <img src="docs/menu-bar.png" alt="The menu bar panel with noise control, listening mode and equalizer" width="330">
 </p>
 
-By default XM6 Control behaves like a normal Mac app: a Dock icon, and a window when you open it. The menu bar panel is always there too, so quick changes never need the window.
+By default XM6 Control behaves like a normal Mac app: a Dock icon, and a window when you open it. While the headphones are connected, the menu bar panel is there too, so quick changes never need the window.
 
-The app connects by itself whenever the headphones connect to the Mac, for example when you turn them on.
+The app connects by itself whenever the headphones connect to the Mac, for example when you turn them on, and its menu bar icon comes and goes with them, the way the AirPods icon does. To keep the icon in the menu bar all the time, turn off **Show the menu bar icon only while connected** in Settings (⌘,).
 
-If you would rather it stay out of the way entirely, turn on **Show only in the menu bar** in Settings (⌘,). That drops the Dock icon and the app-switcher entry, and the menu bar panel becomes the whole interface. The panel's gear button opens the same Settings window, so turning it off brings the window and Dock icon back.
+If you would rather it stay out of the way entirely, turn on **Show only in the menu bar** in Settings. That drops the Dock icon and the app-switcher entry, and the menu bar panel becomes the whole interface. The panel's gear button opens the same Settings window, so turning it off brings the window and Dock icon back. With the headphones off, open XM6 Control from Applications or Spotlight to reach its window.
 
 ### Equalizer profiles
 
@@ -169,8 +169,8 @@ swift test
 | Stuck on "Connecting…", or "macOS reported no Bluetooth services" | Disconnect and reconnect the headphones. See [below](#stuck-on-connecting-disconnect-and-reconnect) |
 | Bluetooth permission prompt after rebuild | Expected with ad-hoc signing. See the `XM6Dev` certificate setup above |
 | A section shows "not reported" or "Device list unavailable" | That query wasn't answered; the other controls still work. Turn on the protocol log in Settings and open an issue with the log |
-| Menu bar icon missing | The app may not be running. Launch it again |
-| No Dock icon and no window | "Show only in the menu bar" is enabled. Turn it off in Settings (gear button in the menu bar panel) |
+| Menu bar icon missing | It shows only while the headphones are connected, unless "Show the menu bar icon only while connected" is off in Settings. If the headphones are connected, the app may not be running: launch it again |
+| No Dock icon and no window | "Show only in the menu bar" is enabled. Turn it off in Settings (gear button in the menu bar panel, or open the app from Applications) |
 | Widget says "Not Connected" | The app has to be running for the widget to work. Launch XM6 Control |
 | Widget shows an old layout | macOS caches widgets. Remove the widget and add it again |
 

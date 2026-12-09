@@ -41,6 +41,16 @@ struct XM6ControlApp: App {
         }
     }
 
+    /// The menu bar icon comes and goes with the headphones, like the AirPods icon,
+    /// unless the person keeps it there all the time in Settings. Dragging it out of the
+    /// menu bar is ignored: the setting decides.
+    private var menuBarIconShown: Binding<Bool> {
+        Binding(
+            get: { !settings.menuBarIconOnlyWhenConnected || controller.connectionState == .connected },
+            set: { _ in }
+        )
+    }
+
     var body: some Scene {
         WindowGroup("XM6 Control", id: "main") {
             ContentView()
@@ -70,10 +80,10 @@ struct XM6ControlApp: App {
             CommandGroup(replacing: .newItem) {}
         }
 
-        // Menu bar controls: always one click away, even with the main window closed.
+        // Menu bar controls: one click away, even with the main window closed.
         // Icon-only label: the title+systemImage form reserves layout space for the
         // (invisible) title text, leaving an odd gap next to the icon.
-        MenuBarExtra {
+        MenuBarExtra(isInserted: menuBarIconShown) {
             CompactControlsView()
                 .environmentObject(controller)
                 .environmentObject(settings)

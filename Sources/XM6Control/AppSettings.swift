@@ -16,6 +16,7 @@ final class AppSettings: ObservableObject {
     /// The key the kit itself used before, so an existing choice carries over.
     private static let protocolLoggingKey = "protocolLoggingEnabled"
     private static let appliesConnectDefaultsKey = "appliesConnectDefaults"
+    private static let menuBarIconOnlyWhenConnectedKey = "menuBarIconOnlyWhenConnected"
 
     /// `true` runs as a menu bar accessory: no Dock icon, no app-switcher entry, the
     /// menu bar panel is the whole interface. `false` is a normal Mac app.
@@ -24,6 +25,15 @@ final class AppSettings: ObservableObject {
             guard oldValue != menuBarOnly else { return }
             UserDefaults.standard.set(menuBarOnly, forKey: Self.menuBarOnlyKey)
             apply(openWindowIfNeeded: true)
+        }
+    }
+
+    /// `true` shows the menu bar icon only while the headphones are connected, the way
+    /// the AirPods icon comes and goes; `false` keeps it there all the time. On unless
+    /// turned off.
+    @Published var menuBarIconOnlyWhenConnected: Bool {
+        didSet {
+            UserDefaults.standard.set(menuBarIconOnlyWhenConnected, forKey: Self.menuBarIconOnlyWhenConnectedKey)
         }
     }
 
@@ -64,6 +74,8 @@ final class AppSettings: ObservableObject {
         menuBarOnly = UserDefaults.standard.bool(forKey: Self.menuBarOnlyKey)
         protocolLoggingEnabled = UserDefaults.standard.bool(forKey: Self.protocolLoggingKey)
         appliesConnectDefaults = UserDefaults.standard.object(forKey: Self.appliesConnectDefaultsKey) as? Bool ?? true
+        menuBarIconOnlyWhenConnected =
+            UserDefaults.standard.object(forKey: Self.menuBarIconOnlyWhenConnectedKey) as? Bool ?? true
         refreshLaunchAtLogin()
         // Pick up a change made in System Settings while the app was in the background.
         activeObserver = NotificationCenter.default.addObserver(
