@@ -10,6 +10,16 @@
     "+%lld" : {
       "shouldTranslate" : false
     },
+    "A notification when the headphones reach 20%, and again at 10%." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una notifica quando le cuffie arrivano al 20%, e un’altra al 10%."
+          }
+        }
+      }
+    },
     "Active profile" : {
       "localizations" : {
         "it" : {
@@ -66,6 +76,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Livello del suono ambientale"
+          }
+        }
+      }
+    },
+    "Apply Equalizer Profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applica un profilo dell’equalizzatore"
           }
         }
       }
@@ -366,12 +386,52 @@
         }
       }
     },
+    "Get Headphones Battery Level" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ottieni il livello della batteria delle cuffie"
+          }
+        }
+      }
+    },
+    "Gives the headphones’ battery level, in percent." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restituisce il livello della batteria delle cuffie, in percentuale."
+          }
+        }
+      }
+    },
     "Headphones" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cuffie"
+          }
+        }
+      }
+    },
+    "Headphones battery low" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batteria delle cuffie scarica"
+          }
+        }
+      }
+    },
+    "Headphones not connected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuffie non connesse"
           }
         }
       }
@@ -402,6 +462,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se le cuffie si connettono con il controllo del rumore disattivato, attiva Cancellazione rumore, e porta a 15 un livello di Suono ambientale pari a 0."
+          }
+        }
+      }
+    },
+    "Keyboard Shortcut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorciatoia da tastiera"
           }
         }
       }
@@ -452,6 +522,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gestisci il profilo %@"
+          }
+        }
+      }
+    },
+    "Moves on to the next mode: Noise Canceling, Ambient Sound, Off." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passa alla modalità successiva: Cancellazione rumore, Suono ambientale, Disattivato."
           }
         }
       }
@@ -626,6 +706,16 @@
         }
       }
     },
+    "Profile name" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome del profilo"
+          }
+        }
+      }
+    },
     "Profiles" : {
       "localizations" : {
         "it" : {
@@ -642,6 +732,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Protocollo"
+          }
+        }
+      }
+    },
+    "Puts one of the equalizer profiles saved in XM6 Control on the headphones." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applica alle cuffie uno dei profili dell’equalizzatore salvati in XM6 Control."
           }
         }
       }
@@ -666,12 +766,32 @@
         }
       }
     },
+    "Record Shortcut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registra scorciatoia"
+          }
+        }
+      }
+    },
     "Refresh" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aggiorna"
+          }
+        }
+      }
+    },
+    "Remove Shortcut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi scorciatoia"
           }
         }
       }
@@ -826,6 +946,16 @@
         }
       }
     },
+    "Show the battery level next to the icon" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra il livello della batteria accanto all’icona"
+          }
+        }
+      }
+    },
     "Show the menu bar icon only while connected" : {
       "localizations" : {
         "it" : {
@@ -848,6 +978,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suono"
+          }
+        }
+      }
+    },
+    "Space" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio"
           }
         }
       }
@@ -892,12 +1032,52 @@
         }
       }
     },
+    "Switch Noise Control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia il controllo del rumore"
+          }
+        }
+      }
+    },
+    "Switch noise control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia il controllo del rumore"
+          }
+        }
+      }
+    },
     "Switch playback to this device" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sposta la riproduzione su questo dispositivo"
+          }
+        }
+      }
+    },
+    "Switches the headphones to Ambient Sound." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta le cuffie su Suono ambientale."
+          }
+        }
+      }
+    },
+    "Switches the headphones to Noise Canceling." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta le cuffie su Cancellazione rumore."
           }
         }
       }
@@ -912,12 +1092,32 @@
         }
       }
     },
+    "The headphones aren’t connected." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cuffie non sono connesse."
+          }
+        }
+      }
+    },
     "The headphones didn't report their connected devices. This can happen when connecting to two devices is turned off." : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le cuffie non hanno comunicato i dispositivi connessi. Succede quando la connessione a due dispositivi è disattivata."
+          }
+        }
+      }
+    },
+    "The headphones haven’t reported their battery level yet." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cuffie non hanno ancora comunicato il livello della batteria."
           }
         }
       }
@@ -942,6 +1142,16 @@
         }
       }
     },
+    "There’s no equalizer profile called “%@”." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non c’è nessun profilo dell’equalizzatore chiamato “%@”."
+          }
+        }
+      }
+    },
     "Treble Boost" : {
       "localizations" : {
         "it" : {
@@ -962,12 +1172,72 @@
         }
       }
     },
+    "Turn Off Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva l’equalizzatore"
+          }
+        }
+      }
+    },
+    "Turn Off Noise Control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva il controllo del rumore"
+          }
+        }
+      }
+    },
+    "Turn On Ambient Sound" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva il suono ambientale"
+          }
+        }
+      }
+    },
+    "Turn On Noise Canceling" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva la cancellazione del rumore"
+          }
+        }
+      }
+    },
     "Turn on noise control when connecting" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attiva il controllo del rumore alla connessione"
+          }
+        }
+      }
+    },
+    "Turns off both Noise Canceling and Ambient Sound." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva sia Cancellazione rumore sia Suono ambientale."
+          }
+        }
+      }
+    },
+    "Type the Shortcut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Digita la scorciatoia"
           }
         }
       }
@@ -982,12 +1252,102 @@
         }
       }
     },
+    "Use Background Music Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la modalità Musica di sottofondo"
+          }
+        }
+      }
+    },
+    "Use Cinema Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la modalità Cinema"
+          }
+        }
+      }
+    },
+    "Use Clear Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Clear"
+          }
+        }
+      }
+    },
+    "Use Custom Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore personalizzato"
+          }
+        }
+      }
+    },
+    "Use Hard Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Hard"
+          }
+        }
+      }
+    },
+    "Use Heavy Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Heavy"
+          }
+        }
+      }
+    },
+    "Use Soft Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Soft"
+          }
+        }
+      }
+    },
+    "Use Standard Listening Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la modalità di ascolto Standard"
+          }
+        }
+      }
+    },
     "Vocal" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Voce"
+          }
+        }
+      }
+    },
+    "Warn when the battery is low" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvisa quando la batteria è scarica"
           }
         }
       }
@@ -1008,6 +1368,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Widget"
+          }
+        }
+      }
+    },
+    "Works in any app. Each press moves on to the next mode: Noise Canceling, Ambient Sound, Off." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funziona in qualsiasi app. Ogni pressione passa alla modalità successiva: Cancellazione rumore, Suono ambientale, Disattivato."
           }
         }
       }
@@ -1034,6 +1404,16 @@
     },
     "XM6 Control" : {
       "shouldTranslate" : false
+    },
+    "Your WH-1000XM6 are at %lld%%. Charge them soon." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le tue WH-1000XM6 sono al %lld%%. Ricaricale presto."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
