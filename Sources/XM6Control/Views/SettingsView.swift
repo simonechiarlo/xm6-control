@@ -39,6 +39,7 @@ struct SettingsView: View {
 
             Section {
                 Toggle("Show the menu bar icon only while connected", isOn: $settings.menuBarIconOnlyWhenConnected)
+                Toggle("Show the battery level next to the icon", isOn: $settings.showsBatteryInMenuBar)
             } footer: {
                 Text("The icon appears while the headphones are connected. Otherwise, open XM6 Control from Applications or Spotlight.")
             }

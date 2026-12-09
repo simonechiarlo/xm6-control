@@ -87,16 +87,29 @@ extension NSImage {
     /// whose two earcups merge into one mass once the shading is gone: at 16pt it
     /// reads as a featureless blob rather than headphones. The drawn glyph keeps the
     /// gap under the headband, which is what makes the shape legible that small.
-    static func xm6MenuBarIcon(size: CGFloat = 16) -> NSImage {
-        let box = CGRect(x: 0, y: 0, width: size, height: size)
+    ///
+    /// With a battery level, the percentage is drawn into the same template image,
+    /// right of the glyph, so the system tints it exactly like the icon.
+    static func xm6MenuBarIcon(size: CGFloat = 16, batteryLevel: Int? = nil) -> NSImage {
+        let glyphBox = CGRect(x: 0, y: 0, width: size, height: size)
+        let percentage = batteryLevel.map {
+            NSAttributedString(string: "\($0)%", attributes: [
+                .font: NSFont.monospacedDigitSystemFont(ofSize: size * 0.75, weight: .medium),
+                .foregroundColor: NSColor.black,
+            ])
+        }
+        let gap = size * 0.25
+        let textSize = percentage?.size() ?? .zero
+        let width = size + (percentage == nil ? 0 : gap + ceil(textSize.width))
         // `flipped: true` matches the top-left origin the Shape is drawn against,
         // so the headband stays above the earcups.
-        let image = NSImage(size: box.size, flipped: true) { rect in
+        let image = NSImage(size: NSSize(width: width, height: size), flipped: true) { _ in
             guard let context = NSGraphicsContext.current?.cgContext else { return false }
-            context.addPath(XM6HeadphonesGlyph().path(in: rect).cgPath)
+            context.addPath(XM6HeadphonesGlyph().path(in: glyphBox).cgPath)
             // Colour is irrelevant for a template image; only coverage matters.
             context.setFillColor(NSColor.black.cgColor)
             context.fillPath()
+            percentage?.draw(at: NSPoint(x: size + gap, y: (size - textSize.height) / 2))
             return true
         }
         image.isTemplate = true
@@ -104,10 +117,18 @@ extension NSImage {
     }
 }
 
-/// The menu bar item's label.
+/// The menu bar item's label: the headphones, and their battery level when asked for.
 struct MenuBarIcon: View {
+    var batteryLevel: Int?
+
     var body: some View {
-        Image(nsImage: .xm6MenuBarIcon())
-            .accessibilityLabel("XM6 Control")
+        if let batteryLevel {
+            Image(nsImage: .xm6MenuBarIcon(batteryLevel: batteryLevel))
+                .accessibilityLabel("XM6 Control")
+                .accessibilityValue(Text("Battery \(batteryLevel) percent"))
+        } else {
+            Image(nsImage: .xm6MenuBarIcon())
+                .accessibilityLabel("XM6 Control")
+        }
     }
 }

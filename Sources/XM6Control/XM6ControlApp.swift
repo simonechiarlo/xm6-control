@@ -81,15 +81,16 @@ struct XM6ControlApp: App {
         }
 
         // Menu bar controls: one click away, even with the main window closed.
-        // Icon-only label: the title+systemImage form reserves layout space for the
-        // (invisible) title text, leaving an odd gap next to the icon.
+        // One template image as the label, battery included: the title+systemImage
+        // form reserves layout space for the (invisible) title text, leaving an odd
+        // gap next to the icon.
         MenuBarExtra(isInserted: menuBarIconShown) {
             CompactControlsView()
                 .environmentObject(controller)
                 .environmentObject(settings)
                 .environmentObject(profiles)
         } label: {
-            MenuBarIcon()
+            MenuBarIcon(batteryLevel: settings.showsBatteryInMenuBar ? controller.battery?.level : nil)
         }
         .menuBarExtraStyle(.window)
 

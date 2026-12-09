@@ -17,6 +17,7 @@ final class AppSettings: ObservableObject {
     private static let protocolLoggingKey = "protocolLoggingEnabled"
     private static let appliesConnectDefaultsKey = "appliesConnectDefaults"
     private static let menuBarIconOnlyWhenConnectedKey = "menuBarIconOnlyWhenConnected"
+    private static let showsBatteryInMenuBarKey = "showsBatteryInMenuBar"
 
     /// `true` runs as a menu bar accessory: no Dock icon, no app-switcher entry, the
     /// menu bar panel is the whole interface. `false` is a normal Mac app.
@@ -34,6 +35,14 @@ final class AppSettings: ObservableObject {
     @Published var menuBarIconOnlyWhenConnected: Bool {
         didSet {
             UserDefaults.standard.set(menuBarIconOnlyWhenConnected, forKey: Self.menuBarIconOnlyWhenConnectedKey)
+        }
+    }
+
+    /// Whether the headphones' battery percentage sits next to the menu bar icon. On
+    /// unless turned off.
+    @Published var showsBatteryInMenuBar: Bool {
+        didSet {
+            UserDefaults.standard.set(showsBatteryInMenuBar, forKey: Self.showsBatteryInMenuBarKey)
         }
     }
 
@@ -76,6 +85,7 @@ final class AppSettings: ObservableObject {
         appliesConnectDefaults = UserDefaults.standard.object(forKey: Self.appliesConnectDefaultsKey) as? Bool ?? true
         menuBarIconOnlyWhenConnected =
             UserDefaults.standard.object(forKey: Self.menuBarIconOnlyWhenConnectedKey) as? Bool ?? true
+        showsBatteryInMenuBar = UserDefaults.standard.object(forKey: Self.showsBatteryInMenuBarKey) as? Bool ?? true
         refreshLaunchAtLogin()
         // Pick up a change made in System Settings while the app was in the background.
         activeObserver = NotificationCenter.default.addObserver(
