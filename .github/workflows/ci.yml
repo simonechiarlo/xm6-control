@@ -51,3 +51,11 @@ jobs:
               || { echo "::error::$bundle is not signed with the Hardened Runtime"; exit 1; }
           done
           codesign --verify --deep --strict "$app"
+      - name: Check the app runs on Apple silicon and Intel
+        run: |
+          app=".build/XM6 Control.app"
+          for binary in "$app/Contents/MacOS/XM6 Control" "$app/Contents/PlugIns/XM6Widget.appex/Contents/MacOS/XM6Widget"; do
+            archs=$(lipo -archs "$binary")
+            [[ " $archs " == *" arm64 "* && " $archs " == *" x86_64 "* ]] \
+              || { echo "::error::$binary is built for $archs only, not for both arm64 and x86_64"; exit 1; }
+          done

@@ -48,11 +48,21 @@ if command -v xcodegen >/dev/null; then
     xcodegen generate --quiet
 fi
 
+# Release builds are universal, so the app downloaded from a release runs natively on
+# both Apple silicon and Intel Macs. A Debug build is only for this Mac, which is
+# quicker. Without a destination, xcodebuild picks this Mac's architecture alone.
+if [ "${CONFIG}" = "Release" ]; then
+    DESTINATION="generic/platform=macOS"
+else
+    DESTINATION="platform=macOS,arch=$(uname -m)"
+fi
+
 echo "==> Building (${CONFIG})..."
 xcodebuild -quiet \
     -project XM6Control.xcodeproj \
     -scheme XM6ControlApp \
     -configuration "${CONFIG}" \
+    -destination "${DESTINATION}" \
     -derivedDataPath "${DERIVED}" \
     CODE_SIGNING_ALLOWED=NO \
     build
