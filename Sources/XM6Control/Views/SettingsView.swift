@@ -53,6 +53,12 @@ struct SettingsView: View {
             }
 
             Section {
+                Toggle("Warn when the battery is low", isOn: $settings.warnsWhenBatteryLow)
+            } footer: {
+                Text("A notification when the headphones reach 20%, and again at 10%.")
+            }
+
+            Section {
                 LabeledContent("Desktop & Notification Center") {
                     Text("Edit Widgets\u{2026}, then XM6 Control")
                         .foregroundStyle(.secondary)

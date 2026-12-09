@@ -18,6 +18,7 @@ final class AppSettings: ObservableObject {
     private static let appliesConnectDefaultsKey = "appliesConnectDefaults"
     private static let menuBarIconOnlyWhenConnectedKey = "menuBarIconOnlyWhenConnected"
     private static let showsBatteryInMenuBarKey = "showsBatteryInMenuBar"
+    private static let warnsWhenBatteryLowKey = "warnsWhenBatteryLow"
 
     /// `true` runs as a menu bar accessory: no Dock icon, no app-switcher entry, the
     /// menu bar panel is the whole interface. `false` is a normal Mac app.
@@ -43,6 +44,14 @@ final class AppSettings: ObservableObject {
     @Published var showsBatteryInMenuBar: Bool {
         didSet {
             UserDefaults.standard.set(showsBatteryInMenuBar, forKey: Self.showsBatteryInMenuBarKey)
+        }
+    }
+
+    /// Whether a notification warns when the headphones' battery reaches 20% and 10%.
+    /// On unless turned off.
+    @Published var warnsWhenBatteryLow: Bool {
+        didSet {
+            UserDefaults.standard.set(warnsWhenBatteryLow, forKey: Self.warnsWhenBatteryLowKey)
         }
     }
 
@@ -86,6 +95,7 @@ final class AppSettings: ObservableObject {
         menuBarIconOnlyWhenConnected =
             UserDefaults.standard.object(forKey: Self.menuBarIconOnlyWhenConnectedKey) as? Bool ?? true
         showsBatteryInMenuBar = UserDefaults.standard.object(forKey: Self.showsBatteryInMenuBarKey) as? Bool ?? true
+        warnsWhenBatteryLow = UserDefaults.standard.object(forKey: Self.warnsWhenBatteryLowKey) as? Bool ?? true
         refreshLaunchAtLogin()
         // Pick up a change made in System Settings while the app was in the background.
         activeObserver = NotificationCenter.default.addObserver(

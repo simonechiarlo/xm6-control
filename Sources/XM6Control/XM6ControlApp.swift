@@ -17,6 +17,7 @@ struct XM6ControlApp: App {
     @StateObject private var controller: HeadphonesController
     @StateObject private var settings: AppSettings
     private let widgetBridge: WidgetBridge
+    private let batteryNotifier: BatteryNotifier
 
     init() {
         NSWindow.allowsAutomaticWindowTabbing = false
@@ -26,6 +27,7 @@ struct XM6ControlApp: App {
         settings.bind(to: controller)
         _settings = StateObject(wrappedValue: settings)
         widgetBridge = WidgetBridge(controller: controller)
+        batteryNotifier = BatteryNotifier(controller: controller, settings: settings)
 
         // `--demo` fills in a connected state without Bluetooth, for working on the
         // interface away from the headphones.
