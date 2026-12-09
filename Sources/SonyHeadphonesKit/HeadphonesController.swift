@@ -195,6 +195,22 @@ public final class HeadphonesController: ObservableObject {
         enqueue(payload, type: type)
     }
 
+    /// Moves noise control on to the next mode: Noise Canceling, Ambient Sound, Off,
+    /// then Noise Canceling again. Returns the new mode, or nil while the headphones
+    /// aren't connected.
+    @discardableResult
+    public func cycleNoiseControl() -> AmbientSoundMode? {
+        guard connectionState == .connected else { return nil }
+        var state = ambientSound ?? AmbientSoundState()
+        state.mode = switch state.mode {
+        case .noiseCancelling: .ambientSound
+        case .ambientSound: .off
+        case .off: .noiseCancelling
+        }
+        setAmbientSound(state)
+        return state.mode
+    }
+
     public func setAmbientSound(_ state: AmbientSoundState) {
         ambientSound = state // optimistic; a NOTIFY will reconcile if the device disagrees
         enqueue(SonyCommands.buildAmbientSoundSet(state))

@@ -171,6 +171,27 @@ struct HeadphonesControllerTests {
         #expect(controller.lastError == "Something broke")
     }
 
+    @Test("Switching noise control goes Noise Canceling, Ambient Sound, Off, and back")
+    func cyclesNoiseControl() async {
+        await connectAndHandshake()
+        await acknowledgeAll()
+        headphones.send("67 15 01 01 00 00 0f")
+        await settle()
+        #expect(controller.cycleNoiseControl() == .ambientSound)
+        #expect(controller.cycleNoiseControl() == .off)
+        #expect(controller.cycleNoiseControl() == .noiseCancelling)
+        await acknowledgeAll()
+        #expect(headphones.commands.suffix(3).map { Hex.string($0.payload) } == [
+            "68 15 01 01 01 00 0f", "68 15 01 00 00 00 0f", "68 15 01 01 00 00 0f",
+        ])
+    }
+
+    @Test("Switching noise control does nothing while disconnected")
+    func cycleNeedsConnection() {
+        #expect(controller.cycleNoiseControl() == nil)
+        #expect(headphones.received.isEmpty)
+    }
+
     @Test("In the demo nothing is sent to the headphones")
     func demoSendsNothing() {
         controller.loadDemoState()
