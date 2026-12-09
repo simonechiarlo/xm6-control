@@ -68,7 +68,7 @@ final class EqualizerProfileStore: ObservableObject {
            let match = profile(matching: state.bands) {
             return match.name
         }
-        return state.preset?.label ?? "Personalized"
+        return state.preset?.label ?? String(localized: "Personalized")
     }
 
     // MARK: - Changes
