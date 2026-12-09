@@ -22,7 +22,8 @@ Based on [ruimartins23/xm6-control](https://github.com/ruimartins23/xm6-control)
 | Custom equalizer | ✅ ten band faders, written live as you drag |
 | Equalizer profiles | ✅ save, rename, update and switch named curves from the window or menu bar |
 | Open at login | ✅ system-managed switch in Settings |
-| Battery level + charging status | ✅ live updates |
+| Battery level + charging status | ✅ live updates, and the percentage next to the menu bar icon |
+| Low battery notification | ✅ at 20% and again at 10% |
 | Multipoint device list with names | ✅ shows all connected devices |
 | Playback source switching ("Play here") | ✅ one click |
 | Speak-to-Chat (sensitivity + resume timing) | ✅ |
@@ -30,6 +31,8 @@ Based on [ruimartins23/xm6-control](https://github.com/ruimartins23/xm6-control)
 | Automatic power off | ✅ |
 | Menu bar quick controls | ✅ full control without opening the app |
 | Automatic connection | ✅ connects when the headphones connect to the Mac; the menu bar icon comes and goes with them |
+| Keyboard shortcut | ✅ one combination of your choice switches noise control from any app |
+| Shortcuts app | ✅ 15 actions: noise control, listening mode, equalizer, saved profiles, battery level |
 | Desktop & Notification Center widget | ✅ WidgetKit, small, medium and large: battery, noise control, listening mode and equalizer |
 | Menu-bar-only mode | ✅ optional, hides the Dock icon; on by choice, not by default |
 | Light and dark appearance | ✅ every surface tone resolves per system appearance |
@@ -64,9 +67,9 @@ On first launch macOS asks for Bluetooth permission. Click **Allow**. Make sure 
 
 By default XM6 Control behaves like a normal Mac app: a Dock icon, and a window when you open it. While the headphones are connected, the menu bar panel is there too, so quick changes never need the window.
 
-The app connects by itself whenever the headphones connect to the Mac, for example when you turn them on, and its menu bar icon comes and goes with them, the way the AirPods icon does. To keep the icon in the menu bar all the time, turn off **Show the menu bar icon only while connected** in Settings (⌘,).
+The app connects by itself whenever the headphones connect to the Mac, for example when you turn them on, and its menu bar icon comes and goes with them, the way the AirPods icon does. To keep the icon in the menu bar all the time, turn off **Show the menu bar icon only while connected** in Settings (⌘,) → General.
 
-If you would rather it stay out of the way entirely, turn on **Show only in the menu bar** in Settings. That drops the Dock icon and the app-switcher entry, and the menu bar panel becomes the whole interface. The panel's gear button opens the same Settings window, so turning it off brings the window and Dock icon back. With the headphones off, open XM6 Control from Applications or Spotlight to reach its window.
+If you would rather it stay out of the way entirely, turn on **Show only in the menu bar** in Settings → General. That drops the Dock icon and the app-switcher entry, and the menu bar panel becomes the whole interface. The panel's gear button opens the same Settings window, so turning it off brings the window and Dock icon back. With the headphones off, open XM6 Control from Applications or Spotlight to reach its window.
 
 ### Equalizer profiles
 
@@ -74,7 +77,27 @@ Use **Save Current…** in Sound to save the curve reported by the headphones. C
 
 ### Noise control when connecting
 
-When the headphones connect with noise control off, XM6 Control switches them to Noise Canceling, and it raises an Ambient Sound level of 0 to 15. Only that first report is adjusted: changes made on the headphones afterwards are left alone. Turn off **Turn on noise control when connecting** in Settings (⌘,) to keep the headphones exactly as they connect.
+When the headphones connect with noise control off, XM6 Control switches them to Noise Canceling, and it raises an Ambient Sound level of 0 to 15. Only that first report is adjusted: changes made on the headphones afterwards are left alone. Turn off **Turn on noise control when connecting** in Settings (⌘,) → Headphones to keep the headphones exactly as they connect.
+
+### Battery
+
+The battery percentage sits next to the menu bar icon, and a notification warns when the headphones reach 20%, and again at 10%. Once the headphones have charged, the warnings start over. macOS asks once whether XM6 Control may show notifications. **Show the battery level next to the icon** is in Settings → General, **Warn when the battery is low** in Settings → Headphones.
+
+### Keyboard shortcut
+
+In Settings → Headphones, click **Record Shortcut** and type a combination that includes ⌘, ⌥ or ⌃, for example ⌃⌥⌘N. From then on it works in any app: each press moves noise control on to the next mode (Noise Canceling, Ambient Sound, Off), and a small indicator near the top of the screen shows the new one. There is no default combination, so it can't clash with another app's, and it needs no Accessibility permission.
+
+### Shortcuts
+
+XM6 Control adds actions to the Shortcuts app, for a shortcut of your own or an automation, for example one that turns on Noise Canceling when a Focus starts. Search for XM6 Control in the Shortcuts app to find them:
+
+- **Turn On Noise Canceling**, **Turn On Ambient Sound**, **Turn Off Noise Control**, and **Switch Noise Control**, which moves on to the next mode
+- **Use Standard Listening Mode**, **Use Background Music Mode**, **Use Cinema Mode**
+- **Turn Off Equalizer**, and **Use Heavy, Clear, Hard, Soft or Custom Equalizer**
+- **Apply Equalizer Profile**, which takes the name of a saved profile
+- **Get Headphones Battery Level**, which gives the percentage as a number
+
+The actions run in the app, which Shortcuts starts if it isn't running, and they wait up to ten seconds for headphones that are still connecting.
 
 ### Widget
 
@@ -126,14 +149,20 @@ Sources/
 │   │   └── Hex.swift           #   Bytes as hex text, for the log and the probes
 │   ├── Models/                 #   AmbientSoundState, EqualizerPreset, ...
 │   ├── Bluetooth/
-│   │   └── RFCOMMConnection.swift # IOBluetooth RFCOMM channel management
+│   │   ├── RFCOMMConnection.swift # IOBluetooth RFCOMM channel management
+│   │   ├── HeadphonesTransport.swift # What the controller needs from a connection
+│   │   └── HeadphonesWatcher.swift # Notices the headphones connecting to the Mac
 │   ├── HeadphonesController.swift # Session orchestration, ACK/sequence, state
+│   ├── HeadphonesController+AutomaticConnection.swift # Connects when they do
 │   └── ProtocolLog.swift       #   Optional hex-dump debug log
 ├── XM6Shared/                  # State and commands shared by the app and the widget
 ├── XM6Control/                 # SwiftUI app
 │   ├── XM6ControlApp.swift     #   Main window + menu bar extra + Settings
 │   ├── AppSettings.swift       #   The app's own preferences
 │   ├── WidgetBridge.swift      #   Publishes state to the widget, runs its commands
+│   ├── ShortcutsActions.swift  #   Actions for the Shortcuts app
+│   ├── GlobalShortcut.swift    #   The keyboard shortcut that works in any app
+│   ├── BatteryNotifier.swift   #   Low battery notification
 │   └── Views/                  #   Dashboard sections, menu bar panel, Settings
 ├── XM6Widget/                  # WidgetKit extension (built by xcodebuild via project.yml)
 └── XM6Probe/                   # Developer tool: sends raw payloads, prints replies
@@ -146,11 +175,11 @@ Tests/
 
 The XM6 speaks Sony's proprietary MDR protocol over RFCOMM (service UUID `96CC203E-5068-46ad-B32D-E316F5E069BA`): framed messages with an alternating sequence bit, per-frame ACKs, and two independent opcode tables. The XM6 generation moved several features to new command families relative to older 1000X models: the equalizer answers a different inquired type, wearing detection moved to the SYSTEM family, and multipoint management lives on the second message table. All command layouts used here were verified against a live WH-1000XM6 (firmware 3.x) via the built-in protocol log.
 
-Turn on **Write protocol log** in Settings to capture a hex transcript of every frame at `~/Library/Application Support/XM6 Control/protocol.log`. That transcript is what makes adding features or supporting new firmware practical.
+Turn on **Write protocol log** in Settings → Advanced to capture a hex transcript of every frame at `~/Library/Application Support/XM6 Control/protocol.log`. That transcript is what makes adding features or supporting new firmware practical.
 
 ### Tests
 
-`Tests/SonyHeadphonesKitTests` covers the protocol layer without Bluetooth: framing, escaping and checksum, frame reassembly (including the 8 KB cap on an incomplete frame), and every payload builder and decoder. Where a byte sequence was captured from a live WH-1000XM6, the tests use it as is. `Tests/XM6ControlTests` covers app logic that needs neither a window nor the headphones, such as the mapping between the kit's enums and the widget's. Run them all with:
+`Tests/SonyHeadphonesKitTests` covers the protocol layer without Bluetooth: framing, escaping and checksum, frame reassembly (including the 8 KB cap on an incomplete frame), and every payload builder and decoder. Where a byte sequence was captured from a live WH-1000XM6, the tests use it as is. The same target runs `HeadphonesController` against simulated headphones: the handshake, one command at a time with its ACK, state updates, the adjustment on connect, automatic connection and disconnection. `Tests/XM6ControlTests` covers app logic that needs neither a window nor the headphones: the mapping between the kit's enums and the widget's, when to warn about a low battery, the Shortcuts actions, and recording the keyboard shortcut. Run them all with:
 
 ```sh
 swift test
@@ -169,8 +198,10 @@ swift test
 | Stuck on "Connecting…", or "macOS reported no Bluetooth services" | Disconnect and reconnect the headphones. See [below](#stuck-on-connecting-disconnect-and-reconnect) |
 | Bluetooth permission prompt after rebuild | Expected with ad-hoc signing. See the `XM6Dev` certificate setup above |
 | A section shows "not reported" or "Device list unavailable" | That query wasn't answered; the other controls still work. Turn on the protocol log in Settings and open an issue with the log |
-| Menu bar icon missing | It shows only while the headphones are connected, unless "Show the menu bar icon only while connected" is off in Settings. If the headphones are connected, the app may not be running: launch it again |
-| No Dock icon and no window | "Show only in the menu bar" is enabled. Turn it off in Settings (gear button in the menu bar panel, or open the app from Applications) |
+| Menu bar icon missing | It shows only while the headphones are connected, unless "Show the menu bar icon only while connected" is off in Settings → General. If the headphones are connected, the app may not be running: launch it again |
+| No Dock icon and no window | "Show only in the menu bar" is enabled. Turn it off in Settings → General (gear button in the menu bar panel, or open the app from Applications) |
+| The keyboard shortcut does nothing | macOS or another app may already use that combination. Record a different one in Settings → Headphones |
+| No low battery notification | Allow notifications for XM6 Control in System Settings → Notifications |
 | Widget says "Not Connected" | The app has to be running for the widget to work. Launch XM6 Control |
 | Widget shows an old layout | macOS caches widgets. Remove the widget and add it again |
 
