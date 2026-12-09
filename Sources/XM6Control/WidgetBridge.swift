@@ -87,7 +87,7 @@ final class WidgetBridge {
             noiseMode: controller.ambientSound.map { NoiseMode($0.mode) },
             listeningMode: controller.listeningMode.map(ListeningModeOption.init),
             equalizer: controller.equalizer?.preset.map(EqualizerOption.init),
-            equalizerLabel: controller.equalizer.map { $0.preset?.label ?? "Personalized" },
+            equalizerLabel: controller.equalizer.map { $0.preset?.label ?? String(localized: "Personalized") },
             playingOn: controller.devices?.first(where: \.isPlayback)?.name
         )
     }

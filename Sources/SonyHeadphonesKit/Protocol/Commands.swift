@@ -296,7 +296,7 @@ public enum SonyCommands {
             let nameLen = Int(payload[i])
             i += 1
             guard i + nameLen <= payload.count else { return nil }
-            let name = String(bytes: payload[i..<(i + nameLen)], encoding: .utf8) ?? "Unknown device"
+            let name = String(bytes: payload[i..<(i + nameLen)], encoding: .utf8) ?? MultipointDevice.unknownName
             i += nameLen
             devices.append(MultipointDevice(
                 macAddress: mac,

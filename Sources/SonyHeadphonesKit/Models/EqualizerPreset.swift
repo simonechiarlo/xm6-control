@@ -16,12 +16,12 @@ public enum EqualizerPreset: UInt8, CaseIterable, Sendable, Identifiable {
 
     public var label: String {
         switch self {
-        case .off: return "Off"
-        case .heavy: return "Heavy"
-        case .clear: return "Clear"
-        case .hard: return "Hard"
-        case .soft: return "Soft"
-        case .custom: return "Custom"
+        case .off: return String(localized: "Off", bundle: .module)
+        case .heavy: return String(localized: "Heavy", bundle: .module)
+        case .clear: return String(localized: "Clear", bundle: .module)
+        case .hard: return String(localized: "Hard", bundle: .module)
+        case .soft: return String(localized: "Soft", bundle: .module)
+        case .custom: return String(localized: "Custom", bundle: .module)
         }
     }
 }

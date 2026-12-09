@@ -61,7 +61,7 @@ public struct HeadphonesSnapshot: Codable, Equatable, Sendable {
         noiseMode: .noiseCancelling,
         listeningMode: .standard,
         equalizer: .off,
-        equalizerLabel: "Off",
+        equalizerLabel: EqualizerOption.off.title,
         playingOn: "MacBook Pro"
     )
 }
@@ -75,17 +75,17 @@ public enum NoiseMode: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .noiseCancelling: return "Noise Canceling"
-        case .ambientSound: return "Ambient Sound"
-        case .off: return "Off"
+        case .noiseCancelling: return String(localized: "Noise Canceling", bundle: .module)
+        case .ambientSound: return String(localized: "Ambient Sound", bundle: .module)
+        case .off: return String(localized: "Off", bundle: .module)
         }
     }
 
     public var shortTitle: String {
         switch self {
-        case .noiseCancelling: return "NC"
-        case .ambientSound: return "Ambient"
-        case .off: return "Off"
+        case .noiseCancelling: return String(localized: "NC", bundle: .module)
+        case .ambientSound: return String(localized: "Ambient", bundle: .module)
+        case .off: return String(localized: "Off", bundle: .module)
         }
     }
 
@@ -105,17 +105,17 @@ public enum ListeningModeOption: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .standard: return "Standard"
-        case .backgroundMusic: return "Background Music"
-        case .cinema: return "Cinema"
+        case .standard: return String(localized: "Standard", bundle: .module)
+        case .backgroundMusic: return String(localized: "Background Music", bundle: .module)
+        case .cinema: return String(localized: "Cinema", bundle: .module)
         }
     }
 
     public var shortTitle: String {
         switch self {
-        case .standard: return "Standard"
-        case .backgroundMusic: return "BGM"
-        case .cinema: return "Cinema"
+        case .standard: return String(localized: "Standard", bundle: .module)
+        case .backgroundMusic: return String(localized: "BGM", bundle: .module)
+        case .cinema: return String(localized: "Cinema", bundle: .module)
         }
     }
 
@@ -133,12 +133,12 @@ public enum EqualizerOption: String, Codable, CaseIterable, Sendable {
 
     public var title: String {
         switch self {
-        case .off: return "Off"
-        case .heavy: return "Heavy"
-        case .clear: return "Clear"
-        case .hard: return "Hard"
-        case .soft: return "Soft"
-        case .custom: return "Custom"
+        case .off: return String(localized: "Off", bundle: .module)
+        case .heavy: return String(localized: "Heavy", bundle: .module)
+        case .clear: return String(localized: "Clear", bundle: .module)
+        case .hard: return String(localized: "Hard", bundle: .module)
+        case .soft: return String(localized: "Soft", bundle: .module)
+        case .custom: return String(localized: "Custom", bundle: .module)
         }
     }
 }

@@ -10,7 +10,7 @@ import SwiftUI
 struct ModeSelector<Value: Hashable>: View {
     struct Option: Identifiable {
         let value: Value
-        let title: String
+        let title: LocalizedStringResource
         let icon: String
 
         var id: Value { value }
@@ -59,8 +59,8 @@ struct ModeSelector<Value: Hashable>: View {
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
-        .help(option.title)
-        .accessibilityLabel(option.title)
+        .help(Text(option.title))
+        .accessibilityLabel(Text(option.title))
         // Selection is a trait for assistive tech, not inferred from the tint, and the
         // caption weight carries it for anyone who can't distinguish the accent.
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)

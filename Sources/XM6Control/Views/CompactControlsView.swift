@@ -183,7 +183,7 @@ struct CompactControlsView: View {
         .padding(.vertical, 6)
     }
 
-    private var promptText: String {
+    private var promptText: LocalizedStringResource {
         switch controller.connectionState {
         case .connecting, .initializing: return "Connecting\u{2026}"
         case .failed: return "Couldn't reach the headphones.\nMake sure they're on and paired."

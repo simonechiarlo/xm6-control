@@ -1,0 +1,27 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ equalizer" : {},
+    "%lld%%" : {},
+    "Battery, noise control, listening mode and equalizer for your WH-1000XM6." : {},
+    "EQ %@" : {},
+    "Equalizer" : {},
+    "Not Connected" : {},
+    "Open XM6 Control to connect" : {},
+    "Turn Off Equalizer" : {},
+    "Turn Off Noise Control" : {},
+    "Turn On Ambient Sound" : {},
+    "Turn On Noise Canceling" : {},
+    "Unknown" : {},
+    "Use Background Music Mode" : {},
+    "Use Cinema Mode" : {},
+    "Use Clear Equalizer" : {},
+    "Use Custom Equalizer" : {},
+    "Use Hard Equalizer" : {},
+    "Use Heavy Equalizer" : {},
+    "Use Soft Equalizer" : {},
+    "Use Standard Listening Mode" : {},
+    "XM6 Headphones" : {}
+  },
+  "version" : "1.0"
+}

@@ -19,7 +19,7 @@ struct ConnectingView: View {
         }
     }
 
-    private var statusText: String {
+    private var statusText: LocalizedStringResource {
         switch controller.connectionState {
         case .connecting: return "Connecting\u{2026}"
         case .initializing: return "Talking to headphones\u{2026}"

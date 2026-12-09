@@ -62,7 +62,7 @@ struct DevicesSection: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func status(of device: MultipointDevice) -> String {
+    private func status(of device: MultipointDevice) -> LocalizedStringResource {
         if device.isPlayback { return "Playing" }
         return device.isConnected ? "Connected" : "Paired, not connected"
     }

@@ -4,6 +4,8 @@ options:
   deploymentTarget:
     macOS: "26.0"
   createIntermediateGroups: true
+  # Text is written in English; the .xcstrings catalogs hold the translations.
+  developmentLanguage: en
 packages:
   XM6Kit:
     path: .

@@ -117,9 +117,9 @@ final class EqualizerProfileStore: ObservableObject {
     /// Shaped by band position only: the headphones don't document the centre
     /// frequency of each band, so these are broad tilts rather than tuned curves.
     private static let starters: [EqualizerProfile] = [
-        EqualizerProfile(id: UUID(), name: "Bass Boost", bands: [5, 4, 3, 1, 0, 0, 0, 0, 0, 0]),
-        EqualizerProfile(id: UUID(), name: "Vocal", bands: [-2, -1, 0, 2, 3, 3, 2, 0, -1, -1]),
-        EqualizerProfile(id: UUID(), name: "Treble Boost", bands: [0, 0, 0, 0, 0, 0, 1, 3, 4, 5]),
+        EqualizerProfile(id: UUID(), name: String(localized: "Bass Boost"), bands: [5, 4, 3, 1, 0, 0, 0, 0, 0, 0]),
+        EqualizerProfile(id: UUID(), name: String(localized: "Vocal"), bands: [-2, -1, 0, 2, 3, 3, 2, 0, -1, -1]),
+        EqualizerProfile(id: UUID(), name: String(localized: "Treble Boost"), bands: [0, 0, 0, 0, 0, 0, 1, 3, 4, 5]),
     ]
 }
 
@@ -131,12 +131,17 @@ final class EqualizerProfileStore: ObservableObject {
 enum ProfilePrompt {
     /// Asks for a name. Returns nil when cancelled; an empty entry falls back to the
     /// suggested name rather than saving a profile with no label.
-    static func askForName(title: String, message: String, suggested: String, confirm: String) -> String? {
+    static func askForName(
+        title: LocalizedStringResource,
+        message: LocalizedStringResource,
+        suggested: String,
+        confirm: LocalizedStringResource
+    ) -> String? {
         let alert = NSAlert()
-        alert.messageText = title
-        alert.informativeText = message
-        alert.addButton(withTitle: confirm)
-        alert.addButton(withTitle: "Cancel")
+        alert.messageText = String(localized: title)
+        alert.informativeText = String(localized: message)
+        alert.addButton(withTitle: String(localized: confirm))
+        alert.addButton(withTitle: String(localized: "Cancel"))
 
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
         field.stringValue = suggested
@@ -153,12 +158,14 @@ enum ProfilePrompt {
 
     static func confirmDelete(_ name: String) -> Bool {
         let alert = NSAlert()
-        alert.messageText = "Delete \u{201c}\(name)\u{201d}?"
-        alert.informativeText = "The profile is removed from this Mac. The curve currently on the headphones is not changed."
+        alert.messageText = String(localized: "Delete \u{201c}\(name)\u{201d}?")
+        alert.informativeText = String(
+            localized: "The profile is removed from this Mac. The curve currently on the headphones is not changed."
+        )
         alert.alertStyle = .warning
-        let delete = alert.addButton(withTitle: "Delete")
+        let delete = alert.addButton(withTitle: String(localized: "Delete"))
         delete.hasDestructiveAction = true
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: String(localized: "Cancel"))
 
         NSApp.activate(ignoringOtherApps: true)
         return alert.runModal() == .alertFirstButtonReturn

@@ -70,7 +70,7 @@ public final class RFCOMMConnection: NSObject {
     public func connect(toDeviceAddress address: String) {
         DispatchQueue.main.async { [self] in
             guard let device = Self.device(forAddress: address) else {
-                onEvent?(.failed("Could not resolve Bluetooth address \(address)"))
+                onEvent?(.failed(String(localized: "Could not resolve Bluetooth address \(address)", bundle: .module)))
                 return
             }
             self.device = device
@@ -81,7 +81,7 @@ public final class RFCOMMConnection: NSObject {
             } else {
                 let result = device.openConnection(self)
                 if result != kIOReturnSuccess {
-                    onEvent?(.failed("Failed to open Bluetooth connection (code \(result))"))
+                    onEvent?(.failed(String(localized: "Failed to open Bluetooth connection (code \(result))", bundle: .module)))
                 }
                 // else: wait for connectionComplete(_:status:) delegate callback
             }
@@ -103,7 +103,7 @@ public final class RFCOMMConnection: NSObject {
     public func write(_ bytes: [UInt8]) {
         DispatchQueue.main.async { [self] in
             guard let channel else {
-                onEvent?(.failed("Tried to write with no open channel"))
+                onEvent?(.failed(String(localized: "Tried to write with no open channel", bundle: .module)))
                 return
             }
             var mutableBytes = bytes
@@ -112,7 +112,7 @@ public final class RFCOMMConnection: NSObject {
                 return channel.writeSync(base, length: UInt16(rawBuffer.count))
             }
             if result != kIOReturnSuccess {
-                onEvent?(.failed("Write failed (code \(result))"))
+                onEvent?(.failed(String(localized: "Write failed (code \(result))", bundle: .module)))
             }
         }
     }
@@ -133,7 +133,7 @@ public final class RFCOMMConnection: NSObject {
         // live discovery hangs forever instead of failing.
         let result = device.performSDPQuery(self)
         if result != kIOReturnSuccess {
-            onEvent?(.failed("SDP query failed to start (code \(result))"))
+            onEvent?(.failed(String(localized: "SDP query failed to start (code \(result))", bundle: .module)))
         }
     }
 
@@ -146,7 +146,10 @@ public final class RFCOMMConnection: NSObject {
         var channelID: BluetoothRFCOMMChannelID = 0
         let status = record.getRFCOMMChannelID(&channelID)
         guard status == kIOReturnSuccess else {
-            onEvent?(.failed("Sony control service not found. Make sure the headphones are connected as an audio device first, then try again."))
+            onEvent?(.failed(String(
+                localized: "Sony control service not found. Make sure the headphones are connected as an audio device first, then try again.",
+                bundle: .module
+            )))
             return
         }
 
@@ -156,7 +159,7 @@ public final class RFCOMMConnection: NSObject {
             // The headset serves one control channel at a time; just after a reconnect the
             // previous one can still be tearing down. Worth one more try before giving up.
             guard !didRetryChannelOpen else {
-                onEvent?(.failed("Failed to open RFCOMM channel (code \(openStatus))"))
+                onEvent?(.failed(String(localized: "Failed to open RFCOMM channel (code \(openStatus))", bundle: .module)))
                 return
             }
             didRetryChannelOpen = true
@@ -185,7 +188,7 @@ extension RFCOMMConnection {
         // Callbacks for a device we've moved on from belong to an abandoned attempt.
         guard let device, device === self.device else { return }
         guard status == kIOReturnSuccess else {
-            onEvent?(.failed("Failed to connect to headphones (code \(status))"))
+            onEvent?(.failed(String(localized: "Failed to connect to headphones (code \(status))", bundle: .module)))
             return
         }
         beginServiceDiscovery(on: device)
@@ -194,7 +197,10 @@ extension RFCOMMConnection {
     @objc func sdpQueryComplete(_ device: IOBluetoothDevice!, status: IOReturn) {
         guard let device, device === self.device else { return }
         guard status == kIOReturnSuccess else {
-            onEvent?(.failed("Service discovery failed (code \(status)). Make sure the headphones are connected as an audio device first."))
+            onEvent?(.failed(String(
+                localized: "Service discovery failed (code \(status)). Make sure the headphones are connected as an audio device first.",
+                bundle: .module
+            )))
             return
         }
         if let record = serviceRecord(on: device, uuidString: Self.serviceUUIDv2)
@@ -204,12 +210,14 @@ extension RFCOMMConnection {
             // Discovery "succeeded" but returned no services at all -- not even the audio
             // profiles the headset is demonstrably using. That is what a missing Bluetooth
             // privilege looks like from in here: the calls are accepted and quietly dropped.
-            onEvent?(.failed(
-                "macOS reported no Bluetooth services for these headphones. Check that XM6 Control is enabled "
-                    + "under System Settings \u{2192} Privacy & Security \u{2192} Bluetooth."
-            ))
+            let problem = String(localized: "macOS reported no Bluetooth services for these headphones.", bundle: .module)
+            let fix = String(
+                localized: "Check that XM6 Control is enabled under System Settings \u{2192} Privacy & Security \u{2192} Bluetooth.",
+                bundle: .module
+            )
+            onEvent?(.failed("\(problem) \(fix)"))
         } else {
-            onEvent?(.failed("Couldn't find the Sony control service on this device."))
+            onEvent?(.failed(String(localized: "Couldn't find the Sony control service on this device.", bundle: .module)))
         }
     }
 }
@@ -222,7 +230,7 @@ extension RFCOMMConnection: @preconcurrency IOBluetoothRFCOMMChannelDelegate {
     public func rfcommChannelOpenComplete(_ rfcommChannel: IOBluetoothRFCOMMChannel!, status error: IOReturn) {
         guard rfcommChannel === channel else { return } // stale channel from an old attempt
         guard error == kIOReturnSuccess else {
-            onEvent?(.failed("RFCOMM channel failed to open (code \(error))"))
+            onEvent?(.failed(String(localized: "RFCOMM channel failed to open (code \(error))", bundle: .module)))
             return
         }
         // Opening the ACL/RFCOMM link too fast after pairing/wake can cause the very

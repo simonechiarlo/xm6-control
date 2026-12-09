@@ -34,7 +34,7 @@ struct HeadphonesWidgetView: View {
                 battery
             }
             Spacer(minLength: 4)
-            Text(snapshot.noiseMode?.title ?? "Unknown")
+            Text(snapshot.noiseMode?.title ?? String(localized: "Unknown"))
                 .font(.headline)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -65,7 +65,7 @@ struct HeadphonesWidgetView: View {
     }
 
     private var mediumDetail: String? {
-        let parts = [snapshot.equalizerLabel.map { "EQ \($0)" }, snapshot.listeningMode?.title].compactMap(\.self)
+        let parts = [snapshot.equalizerLabel.map { String(localized: "EQ \($0)") }, snapshot.listeningMode?.title].compactMap(\.self)
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
@@ -243,7 +243,7 @@ struct HeadphonesWidgetView: View {
     }
 
     private func section(
-        _ title: String,
+        _ title: LocalizedStringResource,
         trailing: String? = nil,
         @ViewBuilder content: () -> some View
     ) -> some View {
@@ -354,7 +354,7 @@ struct HeadphonesWidgetView: View {
             isSelected: preset == snapshot.equalizer,
             height: 28
         )
-        let label = "\(preset.title) equalizer"
+        let label = String(localized: "\(preset.title) equalizer")
         switch preset {
         case .off: choice(SetEqualizerOffIntent(), tile, label)
         case .heavy: choice(SetEqualizerHeavyIntent(), tile, label)

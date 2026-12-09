@@ -9,9 +9,9 @@ public enum SpeakToChatSensitivity: UInt8, CaseIterable, Sendable, Identifiable 
 
     public var label: String {
         switch self {
-        case .auto: return "Auto"
-        case .high: return "High"
-        case .low: return "Low"
+        case .auto: return String(localized: "Auto", bundle: .module)
+        case .high: return String(localized: "High", bundle: .module)
+        case .low: return String(localized: "Low", bundle: .module)
         }
     }
 }
@@ -26,10 +26,10 @@ public enum SpeakToChatTimeout: UInt8, CaseIterable, Sendable, Identifiable {
 
     public var label: String {
         switch self {
-        case .short: return "Short"
-        case .standard: return "Standard"
-        case .long: return "Long"
-        case .off: return "Off"
+        case .short: return String(localized: "Short", bundle: .module)
+        case .standard: return String(localized: "Standard", bundle: .module)
+        case .long: return String(localized: "Long", bundle: .module)
+        case .off: return String(localized: "Off", bundle: .module)
         }
     }
 }

@@ -14,9 +14,9 @@ public enum ListeningMode: String, CaseIterable, Sendable, Identifiable {
 
     public var label: String {
         switch self {
-        case .standard: return "Standard"
-        case .backgroundMusic: return "Background Music"
-        case .cinema: return "Cinema"
+        case .standard: return String(localized: "Standard", bundle: .module)
+        case .backgroundMusic: return String(localized: "Background Music", bundle: .module)
+        case .cinema: return String(localized: "Cinema", bundle: .module)
         }
     }
 }
@@ -31,9 +31,9 @@ public enum BGMRoomSize: UInt8, CaseIterable, Sendable, Identifiable {
 
     public var label: String {
         switch self {
-        case .small: return "My Room"
-        case .middle: return "Living Room"
-        case .large: return "Cafe"
+        case .small: return String(localized: "My Room", bundle: .module)
+        case .middle: return String(localized: "Living Room", bundle: .module)
+        case .large: return String(localized: "Cafe", bundle: .module)
         }
     }
 }
@@ -48,6 +48,11 @@ public struct MultipointDevice: Equatable, Sendable, Identifiable {
     public var isPlayback: Bool
 
     public var id: String { macAddress }
+    /// The name shown for a device whose name isn't valid UTF-8.
+    public static var unknownName: String {
+        String(localized: "Unknown device", bundle: .module)
+    }
+
     public var isConnected: Bool { connectedStatus != 0 }
 
     public init(macAddress: String, name: String, connectedStatus: UInt8, isPlayback: Bool) {

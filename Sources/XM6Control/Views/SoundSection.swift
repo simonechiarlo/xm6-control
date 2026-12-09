@@ -105,7 +105,7 @@ struct SoundSection: View {
                           let name = ProfilePrompt.askForName(
                               title: "Save Equalizer Profile",
                               message: "Save the current equalizer curve on this Mac.",
-                              suggested: "My Profile", confirm: "Save"
+                              suggested: String(localized: "My Profile"), confirm: "Save"
                           ) else { return }
                     profileStore.add(name: name, bands: bands)
                 }

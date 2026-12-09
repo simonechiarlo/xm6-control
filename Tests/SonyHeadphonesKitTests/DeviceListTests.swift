@@ -51,7 +51,7 @@ struct DeviceListTests {
     @Test("A name that isn't valid UTF-8 shows as \"Unknown device\"")
     func invalidNameFallsBack() {
         let payload = bytes("37 02 01") + entry(mac: "AA:BB:CC:DD:EE:05", status: 0x01, nameBytes: [0xff, 0xfe]) + [0x01]
-        #expect(SonyCommands.decodeDeviceList(payload)?.first?.name == "Unknown device")
+        #expect(SonyCommands.decodeDeviceList(payload)?.first?.name == MultipointDevice.unknownName)
     }
 
     @Test("An empty list decodes to no devices")

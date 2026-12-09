@@ -12,8 +12,8 @@ public enum AutomaticPowerOffMode: UInt8, CaseIterable, Sendable, Identifiable {
 
     public var label: String {
         switch self {
-        case .whenTakenOff: return "When Taken Off"
-        case .off: return "Never"
+        case .whenTakenOff: return String(localized: "When Taken Off", bundle: .module)
+        case .off: return String(localized: "Never", bundle: .module)
         }
     }
 }

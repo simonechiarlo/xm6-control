@@ -5,6 +5,9 @@ import PackageDescription
 /// the compiler checks that state shared between threads is accessed safely.
 let package = Package(
     name: "XM6Control",
+    // Text is written in English; Resources/Localizable.xcstrings in each target holds
+    // the translations.
+    defaultLocalization: "en",
     platforms: [
         .macOS(.v26),
     ],
@@ -15,13 +18,15 @@ let package = Package(
     targets: [
         .target(
             name: "SonyHeadphonesKit",
+            resources: [.process("Resources")],
             linkerSettings: [
                 .linkedFramework("IOBluetooth"),
             ]
         ),
         // Snapshot and command mailbox shared by the app and its WidgetKit extension.
         .target(
-            name: "XM6Shared"
+            name: "XM6Shared",
+            resources: [.process("Resources")]
         ),
         .executableTarget(
             name: "XM6Control",

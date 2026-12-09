@@ -104,8 +104,8 @@ public final class HeadphonesController: ObservableObject {
         if let match = RFCOMMConnection.findLikelyXM6() {
             connect(toAddress: match.id, name: match.name)
         } else {
-            lastError = "Couldn't find a paired \u{201c}WH-1000XM6\u{201d}. "
-                + "Pair it in System Settings \u{2192} Bluetooth first, or pick it from the list below."
+            lastError = String(localized: "Couldn't find a paired \u{201c}WH-1000XM6\u{201d}.", bundle: .module) + " "
+                + String(localized: "Pair it in System Settings \u{2192} Bluetooth first, or pick it from the list below.", bundle: .module)
             connectionState = .failed(lastError ?? "")
         }
     }
@@ -147,7 +147,10 @@ public final class HeadphonesController: ObservableObject {
     private func handleConnectTimeout() {
         guard connectionState == .connecting || connectionState == .initializing else { return }
         guard connectRetryCount < 1 else {
-            lastError = "The headphones didn\u{2019}t answer. Make sure they\u{2019}re on and connected as an audio device, then try again."
+            lastError = String(
+                localized: "The headphones didn\u{2019}t answer. Make sure they\u{2019}re on and connected as an audio device, then try again.",
+                bundle: .module
+            )
             connectionState = .failed(lastError ?? "")
             connection.disconnect()
             return
@@ -345,7 +348,7 @@ public final class HeadphonesController: ObservableObject {
     private func retryInitIfNeeded() {
         guard protocolVersion == .unknown else { return } // already got a reply
         guard initRetryCount < 2 else {
-            lastError = "The headphones didn't respond to the connection handshake."
+            lastError = String(localized: "The headphones didn't respond to the connection handshake.", bundle: .module)
             connectionState = .failed(lastError ?? "")
             return
         }

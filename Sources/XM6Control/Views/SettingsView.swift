@@ -58,7 +58,7 @@ struct SettingsView: View {
 
             Section {
                 Toggle("Write protocol log", isOn: $settings.protocolLoggingEnabled)
-                LabeledContent("Protocol", value: protocolText)
+                LabeledContent("Protocol") { Text(protocolText) }
             } header: {
                 Text("Diagnostics")
             } footer: {
@@ -70,7 +70,7 @@ struct SettingsView: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private var protocolText: String {
+    private var protocolText: LocalizedStringResource {
         switch controller.protocolVersion {
         case .v2: return "Sony v2"
         case .v1: return "Sony v1"

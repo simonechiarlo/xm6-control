@@ -60,7 +60,7 @@ struct BatteryLabel: View {
         }
         .foregroundStyle(.secondary)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Battery \(level) percent\(isCharging ? ", charging" : "")")
+        .accessibilityLabel(isCharging ? Text("Battery \(level) percent, charging") : Text("Battery \(level) percent"))
     }
 
     private var symbol: String {

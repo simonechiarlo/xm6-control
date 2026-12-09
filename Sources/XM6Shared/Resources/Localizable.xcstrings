@@ -1,0 +1,20 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Ambient" : {},
+    "Ambient Sound" : {},
+    "BGM" : {},
+    "Background Music" : {},
+    "Cinema" : {},
+    "Clear" : {},
+    "Custom" : {},
+    "Hard" : {},
+    "Heavy" : {},
+    "NC" : {},
+    "Noise Canceling" : {},
+    "Off" : {},
+    "Soft" : {},
+    "Standard" : {}
+  },
+  "version" : "1.0"
+}
