@@ -8,6 +8,7 @@ struct CompactControlsView: View {
     @EnvironmentObject private var controller: HeadphonesController
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
+    @State private var panel = PanelWindow()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -30,6 +31,15 @@ struct CompactControlsView: View {
         }
         .padding(16)
         .frame(width: 320)
+        .background(WindowReader { panel.window = $0 })
+    }
+
+    /// The panel stays open when one of its buttons brings another window forward,
+    /// covering the top of that window, and SwiftUI has no call that dismisses it. So
+    /// those buttons close its window themselves; a click on the menu bar icon opens
+    /// it again as usual.
+    private func closePanel() {
+        panel.window?.close()
     }
 
     // MARK: - Sections
@@ -187,6 +197,7 @@ struct CompactControlsView: View {
         HStack(spacing: 8) {
             Button("Open XM6 Control") {
                 MainWindowTracker.shared.show(using: openWindow)
+                closePanel()
             }
             Spacer()
             // Not `SettingsLink`: opened from a menu bar panel it never activates the
@@ -194,6 +205,7 @@ struct CompactControlsView: View {
             Button {
                 openSettings()
                 NSApp.activate()
+                closePanel()
             } label: {
                 Image(systemName: "gearshape")
             }
@@ -208,4 +220,11 @@ struct CompactControlsView: View {
         .buttonStyle(.glass)
         .controlSize(.small)
     }
+}
+
+/// Holds the menu bar panel's window without keeping it alive, and without redrawing
+/// the panel whenever it is set, as a plain @State window would.
+@MainActor
+private final class PanelWindow {
+    weak var window: NSWindow?
 }
