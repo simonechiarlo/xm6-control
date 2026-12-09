@@ -1,111 +1,1020 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%lld" : {},
-    "%lld%%" : {},
-    "+%lld" : {},
-    "Active profile" : {},
-    "Allow XM6 Control in Login Items to finish turning this on." : {},
-    "Ambient" : {},
-    "Ambient Sound" : {},
-    "Ambient level" : {},
-    "Ambient sound level" : {},
-    "Automatic power off" : {},
-    "BGM" : {},
-    "Background Music" : {},
-    "Band %lld of %lld" : {},
-    "Bass Boost" : {},
-    "Battery %lld percent" : {},
-    "Battery %lld percent, charging" : {},
-    "Battery level not reported" : {},
-    "Cancel" : {},
-    "Choose a new profile name." : {},
-    "Cinema" : {},
-    "Connect" : {},
-    "Connected" : {},
-    "Connected Devices" : {},
-    "Connecting…" : {},
-    "Couldn't reach the headphones.\nMake sure they're on and paired." : {},
-    "Current state not reported. Controls still work." : {},
-    "Delete" : {},
-    "Delete “%@”?" : {},
-    "Delete…" : {},
-    "Desktop & Notification Center" : {},
-    "Device list unavailable" : {},
-    "Diagnostics" : {},
-    "Disconnect" : {},
-    "Disconnect from the headphones" : {},
-    "Edit Widgets…, then XM6 Control" : {},
-    "Equalizer" : {},
-    "Equalizer preset, %@" : {},
-    "Focus on Voice" : {},
-    "Headphones" : {},
-    "Hides the Dock icon. The menu bar panel stays available and can reopen the main window." : {},
-    "High" : {},
-    "If the headphones connect with noise control off, switch them to Noise Canceling, and raise an Ambient Sound level of 0 to 15." : {},
-    "Listening mode" : {},
-    "Loading battery…" : {},
-    "Looking for your WH-1000XM6…" : {},
-    "Low" : {},
-    "Manage profile %@" : {},
-    "My Profile" : {},
-    "Noise Canceling" : {},
-    "Noise Control" : {},
-    "Not Connected" : {},
-    "Not connected." : {},
-    "Not identified" : {},
-    "Off" : {},
-    "Open Login Items" : {},
-    "Open XM6 Control" : {},
-    "Open at login" : {},
-    "Or choose a paired device" : {},
-    "Paired, not connected" : {},
-    "Pause playback when taken off" : {},
-    "Pause playback when you talk" : {},
-    "Personalized" : {},
-    "Play Here" : {},
-    "Playing" : {},
-    "Profiles" : {},
-    "Protocol" : {},
-    "Quit XM6 Control" : {},
-    "Re-read every setting from the headphones" : {},
-    "Refresh" : {},
-    "Rename" : {},
-    "Rename Profile" : {},
-    "Rename…" : {},
-    "Reset to Flat" : {},
-    "Resume after" : {},
-    "Retry" : {},
-    "Right-click the desktop or open Notification Center and choose Edit Widgets to add the XM6 widget." : {},
-    "Save" : {},
-    "Save Current…" : {},
-    "Save Equalizer Profile" : {},
-    "Save an equalizer curve to use it again later." : {},
-    "Save the current equalizer curve on this Mac." : {},
-    "Sensitivity" : {},
-    "Settings" : {},
-    "Show only in the menu bar" : {},
-    "Sony v1" : {},
-    "Sony v2" : {},
-    "Sound" : {},
-    "Speak-to-Chat" : {},
-    "Speaker distance" : {},
-    "Standard" : {},
-    "Starts XM6 Control when you log in, so the menu bar panel and the widget are ready." : {},
-    "Switch playback to this device" : {},
-    "Talking to headphones…" : {},
-    "The headphones didn't report their connected devices. This can happen when connecting to two devices is turned off." : {},
-    "The profile is removed from this Mac. The curve currently on the headphones is not changed." : {},
-    "Treble Boost" : {},
-    "Try Again" : {},
-    "Turn on noise control when connecting" : {},
-    "Update with Current Curve" : {},
-    "Vocal" : {},
-    "Wearing Detection" : {},
-    "Widget" : {},
-    "Write protocol log" : {},
-    "Writes a hex transcript of every frame to protocol.log in Application Support." : {},
-    "XM6 Control" : {}
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld%%" : {
+      "shouldTranslate" : false
+    },
+    "+%lld" : {
+      "shouldTranslate" : false
+    },
+    "Active profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profilo attivo"
+          }
+        }
+      }
+    },
+    "Allow XM6 Control in Login Items to finish turning this on." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti XM6 Control negli Elementi login per completare l’attivazione."
+          }
+        }
+      }
+    },
+    "Ambient" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambientale"
+          }
+        }
+      }
+    },
+    "Ambient Sound" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suono ambientale"
+          }
+        }
+      }
+    },
+    "Ambient level" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livello ambientale"
+          }
+        }
+      }
+    },
+    "Ambient sound level" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livello del suono ambientale"
+          }
+        }
+      }
+    },
+    "Automatic power off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spegnimento automatico"
+          }
+        }
+      }
+    },
+    "BGM" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sottofondo"
+          }
+        }
+      }
+    },
+    "Background Music" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musica di sottofondo"
+          }
+        }
+      }
+    },
+    "Band %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Band %1$lld of %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Banda %1$lld di %2$lld"
+          }
+        }
+      }
+    },
+    "Bass Boost" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bassi potenziati"
+          }
+        }
+      }
+    },
+    "Battery %lld percent" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batteria al %lld percento"
+          }
+        }
+      }
+    },
+    "Battery %lld percent, charging" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batteria al %lld percento, in carica"
+          }
+        }
+      }
+    },
+    "Battery level not reported" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Livello della batteria non comunicato"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Choose a new profile name." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un nuovo nome per il profilo."
+          }
+        }
+      }
+    },
+    "Cinema" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinema"
+          }
+        }
+      }
+    },
+    "Connect" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connetti"
+          }
+        }
+      }
+    },
+    "Connected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connesso"
+          }
+        }
+      }
+    },
+    "Connected Devices" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivi connessi"
+          }
+        }
+      }
+    },
+    "Connecting…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione…"
+          }
+        }
+      }
+    },
+    "Couldn't reach the headphones.\nMake sure they're on and paired." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile raggiungere le cuffie.\nAssicurati che siano accese e abbinate."
+          }
+        }
+      }
+    },
+    "Current state not reported. Controls still work." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stato attuale non comunicato. I controlli funzionano comunque."
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina"
+          }
+        }
+      }
+    },
+    "Delete “%@”?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminare “%@”?"
+          }
+        }
+      }
+    },
+    "Delete…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina…"
+          }
+        }
+      }
+    },
+    "Desktop & Notification Center" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivania e Centro Notifiche"
+          }
+        }
+      }
+    },
+    "Device list unavailable" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elenco dei dispositivi non disponibile"
+          }
+        }
+      }
+    },
+    "Diagnostics" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostica"
+          }
+        }
+      }
+    },
+    "Disconnect" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnetti"
+          }
+        }
+      }
+    },
+    "Disconnect from the headphones" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disconnetti dalle cuffie"
+          }
+        }
+      }
+    },
+    "Edit Widgets…, then XM6 Control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica widget…, poi XM6 Control"
+          }
+        }
+      }
+    },
+    "Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equalizzatore"
+          }
+        }
+      }
+    },
+    "Equalizer preset, %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset dell’equalizzatore, %@"
+          }
+        }
+      }
+    },
+    "Focus on Voice" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focus sulla voce"
+          }
+        }
+      }
+    },
+    "Headphones" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuffie"
+          }
+        }
+      }
+    },
+    "Hides the Dock icon. The menu bar panel stays available and can reopen the main window." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasconde l’icona nel Dock. Il pannello nella barra dei menu resta disponibile e può riaprire la finestra principale."
+          }
+        }
+      }
+    },
+    "High" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alti"
+          }
+        }
+      }
+    },
+    "If the headphones connect with noise control off, switch them to Noise Canceling, and raise an Ambient Sound level of 0 to 15." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se le cuffie si connettono con il controllo del rumore disattivato, attiva Cancellazione rumore, e porta a 15 un livello di Suono ambientale pari a 0."
+          }
+        }
+      }
+    },
+    "Listening mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità di ascolto"
+          }
+        }
+      }
+    },
+    "Loading battery…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura della batteria…"
+          }
+        }
+      }
+    },
+    "Looking for your WH-1000XM6…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca delle tue WH-1000XM6…"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bassi"
+          }
+        }
+      }
+    },
+    "Manage profile %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestisci il profilo %@"
+          }
+        }
+      }
+    },
+    "My Profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il mio profilo"
+          }
+        }
+      }
+    },
+    "Noise Canceling" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellazione rumore"
+          }
+        }
+      }
+    },
+    "Noise Control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controllo del rumore"
+          }
+        }
+      }
+    },
+    "Not Connected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non connesse"
+          }
+        }
+      }
+    },
+    "Not connected." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non connesse."
+          }
+        }
+      }
+    },
+    "Not identified" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non identificato"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivato"
+          }
+        }
+      }
+    },
+    "Open Login Items" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Elementi login"
+          }
+        }
+      }
+    },
+    "Open XM6 Control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri XM6 Control"
+          }
+        }
+      }
+    },
+    "Open at login" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri al login"
+          }
+        }
+      }
+    },
+    "Or choose a paired device" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure scegli un dispositivo abbinato"
+          }
+        }
+      }
+    },
+    "Paired, not connected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbinato, non connesso"
+          }
+        }
+      }
+    },
+    "Pause playback when taken off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti in pausa quando le togli"
+          }
+        }
+      }
+    },
+    "Pause playback when you talk" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metti in pausa quando parli"
+          }
+        }
+      }
+    },
+    "Personalized" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su misura"
+          }
+        }
+      }
+    },
+    "Play Here" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riproduci qui"
+          }
+        }
+      }
+    },
+    "Playing" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In riproduzione"
+          }
+        }
+      }
+    },
+    "Profiles" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili"
+          }
+        }
+      }
+    },
+    "Protocol" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protocollo"
+          }
+        }
+      }
+    },
+    "Quit XM6 Control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci da XM6 Control"
+          }
+        }
+      }
+    },
+    "Re-read every setting from the headphones" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rileggi tutte le impostazioni dalle cuffie"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna"
+          }
+        }
+      }
+    },
+    "Rename" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina"
+          }
+        }
+      }
+    },
+    "Rename Profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina profilo"
+          }
+        }
+      }
+    },
+    "Rename…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina…"
+          }
+        }
+      }
+    },
+    "Reset to Flat" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azzera"
+          }
+        }
+      }
+    },
+    "Resume after" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprendi dopo"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        }
+      }
+    },
+    "Right-click the desktop or open Notification Center and choose Edit Widgets to add the XM6 widget." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic con il tasto destro sulla scrivania, o apri Centro Notifiche, e scegli Modifica widget per aggiungere il widget XM6."
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
+        }
+      }
+    },
+    "Save Current…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva attuale…"
+          }
+        }
+      }
+    },
+    "Save Equalizer Profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva profilo equalizzatore"
+          }
+        }
+      }
+    },
+    "Save an equalizer curve to use it again later." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva una curva dell’equalizzatore per riusarla in seguito."
+          }
+        }
+      }
+    },
+    "Save the current equalizer curve on this Mac." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva su questo Mac la curva attuale dell’equalizzatore."
+          }
+        }
+      }
+    },
+    "Sensitivity" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sensibilità"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni"
+          }
+        }
+      }
+    },
+    "Show only in the menu bar" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra solo nella barra dei menu"
+          }
+        }
+      }
+    },
+    "Sony v1" : {
+      "shouldTranslate" : false
+    },
+    "Sony v2" : {
+      "shouldTranslate" : false
+    },
+    "Sound" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suono"
+          }
+        }
+      }
+    },
+    "Speak-to-Chat" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speak-to-Chat"
+          }
+        }
+      }
+    },
+    "Speaker distance" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Distanza degli altoparlanti"
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
+    "Starts XM6 Control when you log in, so the menu bar panel and the widget are ready." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia XM6 Control quando accedi, così il pannello nella barra dei menu e il widget sono pronti."
+          }
+        }
+      }
+    },
+    "Switch playback to this device" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta la riproduzione su questo dispositivo"
+          }
+        }
+      }
+    },
+    "Talking to headphones…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comunicazione con le cuffie…"
+          }
+        }
+      }
+    },
+    "The headphones didn't report their connected devices. This can happen when connecting to two devices is turned off." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cuffie non hanno comunicato i dispositivi connessi. Succede quando la connessione a due dispositivi è disattivata."
+          }
+        }
+      }
+    },
+    "The profile is removed from this Mac. The curve currently on the headphones is not changed." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il profilo viene rimosso da questo Mac. La curva attualmente sulle cuffie non cambia."
+          }
+        }
+      }
+    },
+    "Treble Boost" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alti potenziati"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        }
+      }
+    },
+    "Turn on noise control when connecting" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva il controllo del rumore alla connessione"
+          }
+        }
+      }
+    },
+    "Update with Current Curve" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna con la curva attuale"
+          }
+        }
+      }
+    },
+    "Vocal" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voce"
+          }
+        }
+      }
+    },
+    "Wearing Detection" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rilevamento indossamento"
+          }
+        }
+      }
+    },
+    "Widget" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget"
+          }
+        }
+      }
+    },
+    "Write protocol log" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrivi il log del protocollo"
+          }
+        }
+      }
+    },
+    "Writes a hex transcript of every frame to protocol.log in Application Support." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrive in protocol.log, in Application Support, la trascrizione esadecimale di ogni frame."
+          }
+        }
+      }
+    },
+    "XM6 Control" : {
+      "shouldTranslate" : false
+    }
   },
   "version" : "1.0"
 }

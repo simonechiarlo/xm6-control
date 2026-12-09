@@ -1,20 +1,111 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Ambient" : {},
-    "Ambient Sound" : {},
-    "BGM" : {},
-    "Background Music" : {},
-    "Cinema" : {},
-    "Clear" : {},
-    "Custom" : {},
-    "Hard" : {},
-    "Heavy" : {},
-    "NC" : {},
-    "Noise Canceling" : {},
-    "Off" : {},
-    "Soft" : {},
-    "Standard" : {}
+    "Ambient" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambientale"
+          }
+        }
+      }
+    },
+    "Ambient Sound" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suono ambientale"
+          }
+        }
+      }
+    },
+    "BGM" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sottofondo"
+          }
+        }
+      }
+    },
+    "Background Music" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musica di sottofondo"
+          }
+        }
+      }
+    },
+    "Cinema" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinema"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "shouldTranslate" : false
+    },
+    "Custom" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizzato"
+          }
+        }
+      }
+    },
+    "Hard" : {
+      "shouldTranslate" : false
+    },
+    "Heavy" : {
+      "shouldTranslate" : false
+    },
+    "NC" : {
+      "shouldTranslate" : false
+    },
+    "Noise Canceling" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellazione rumore"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivato"
+          }
+        }
+      }
+    },
+    "Soft" : {
+      "shouldTranslate" : false
+    },
+    "Standard" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

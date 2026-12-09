@@ -1,27 +1,202 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "%@ equalizer" : {},
-    "%lld%%" : {},
-    "Battery, noise control, listening mode and equalizer for your WH-1000XM6." : {},
-    "EQ %@" : {},
-    "Equalizer" : {},
-    "Not Connected" : {},
-    "Open XM6 Control to connect" : {},
-    "Turn Off Equalizer" : {},
-    "Turn Off Noise Control" : {},
-    "Turn On Ambient Sound" : {},
-    "Turn On Noise Canceling" : {},
-    "Unknown" : {},
-    "Use Background Music Mode" : {},
-    "Use Cinema Mode" : {},
-    "Use Clear Equalizer" : {},
-    "Use Custom Equalizer" : {},
-    "Use Hard Equalizer" : {},
-    "Use Heavy Equalizer" : {},
-    "Use Soft Equalizer" : {},
-    "Use Standard Listening Mode" : {},
-    "XM6 Headphones" : {}
+    "%@ equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equalizzatore %@"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "shouldTranslate" : false
+    },
+    "Battery, noise control, listening mode and equalizer for your WH-1000XM6." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Batteria, controllo del rumore, modalità di ascolto ed equalizzatore delle tue WH-1000XM6."
+          }
+        }
+      }
+    },
+    "EQ %@" : {
+      "shouldTranslate" : false
+    },
+    "Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equalizzatore"
+          }
+        }
+      }
+    },
+    "Not Connected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non connesse"
+          }
+        }
+      }
+    },
+    "Open XM6 Control to connect" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri XM6 Control per connetterle"
+          }
+        }
+      }
+    },
+    "Turn Off Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva l’equalizzatore"
+          }
+        }
+      }
+    },
+    "Turn Off Noise Control" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva il controllo del rumore"
+          }
+        }
+      }
+    },
+    "Turn On Ambient Sound" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva il suono ambientale"
+          }
+        }
+      }
+    },
+    "Turn On Noise Canceling" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva la cancellazione del rumore"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sconosciuto"
+          }
+        }
+      }
+    },
+    "Use Background Music Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la modalità Musica di sottofondo"
+          }
+        }
+      }
+    },
+    "Use Cinema Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la modalità Cinema"
+          }
+        }
+      }
+    },
+    "Use Clear Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Clear"
+          }
+        }
+      }
+    },
+    "Use Custom Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore personalizzato"
+          }
+        }
+      }
+    },
+    "Use Hard Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Hard"
+          }
+        }
+      }
+    },
+    "Use Heavy Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Heavy"
+          }
+        }
+      }
+    },
+    "Use Soft Equalizer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa l’equalizzatore Soft"
+          }
+        }
+      }
+    },
+    "Use Standard Listening Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa la modalità di ascolto Standard"
+          }
+        }
+      }
+    },
+    "XM6 Headphones" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuffie XM6"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

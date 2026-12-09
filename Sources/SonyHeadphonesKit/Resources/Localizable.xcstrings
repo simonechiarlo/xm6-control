@@ -1,43 +1,348 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Auto" : {},
-    "Background Music" : {},
-    "Cafe" : {},
-    "Check that XM6 Control is enabled under System Settings → Privacy & Security → Bluetooth." : {},
-    "Cinema" : {},
-    "Clear" : {},
-    "Could not resolve Bluetooth address %@" : {},
-    "Couldn't find a paired “WH-1000XM6”." : {},
-    "Couldn't find the Sony control service on this device." : {},
-    "Custom" : {},
-    "Failed to connect to headphones (code %d)" : {},
-    "Failed to open Bluetooth connection (code %d)" : {},
-    "Failed to open RFCOMM channel (code %d)" : {},
-    "Hard" : {},
-    "Heavy" : {},
-    "High" : {},
-    "Living Room" : {},
-    "Long" : {},
-    "Low" : {},
-    "My Room" : {},
-    "Never" : {},
-    "Off" : {},
-    "Pair it in System Settings → Bluetooth first, or pick it from the list below." : {},
-    "RFCOMM channel failed to open (code %d)" : {},
-    "SDP query failed to start (code %d)" : {},
-    "Service discovery failed (code %d). Make sure the headphones are connected as an audio device first." : {},
-    "Short" : {},
-    "Soft" : {},
-    "Sony control service not found. Make sure the headphones are connected as an audio device first, then try again." : {},
-    "Standard" : {},
-    "The headphones didn't respond to the connection handshake." : {},
-    "The headphones didn’t answer. Make sure they’re on and connected as an audio device, then try again." : {},
-    "Tried to write with no open channel" : {},
-    "Unknown device" : {},
-    "When Taken Off" : {},
-    "Write failed (code %d)" : {},
-    "macOS reported no Bluetooth services for these headphones." : {}
+    "Auto" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatica"
+          }
+        }
+      }
+    },
+    "Background Music" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musica di sottofondo"
+          }
+        }
+      }
+    },
+    "Cafe" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caffè"
+          }
+        }
+      }
+    },
+    "Check that XM6 Control is enabled under System Settings → Privacy & Security → Bluetooth." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla che XM6 Control sia attivo in Impostazioni di Sistema → Privacy e sicurezza → Bluetooth."
+          }
+        }
+      }
+    },
+    "Cinema" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cinema"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "shouldTranslate" : false
+    },
+    "Could not resolve Bluetooth address %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile risolvere l’indirizzo Bluetooth %@"
+          }
+        }
+      }
+    },
+    "Couldn't find a paired “WH-1000XM6”." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna “WH-1000XM6” abbinata trovata."
+          }
+        }
+      }
+    },
+    "Couldn't find the Sony control service on this device." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servizio di controllo Sony non trovato su questo dispositivo."
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizzato"
+          }
+        }
+      }
+    },
+    "Failed to connect to headphones (code %d)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione alle cuffie non riuscita (codice %d)"
+          }
+        }
+      }
+    },
+    "Failed to open Bluetooth connection (code %d)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apertura della connessione Bluetooth non riuscita (codice %d)"
+          }
+        }
+      }
+    },
+    "Failed to open RFCOMM channel (code %d)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apertura del canale RFCOMM non riuscita (codice %d)"
+          }
+        }
+      }
+    },
+    "Hard" : {
+      "shouldTranslate" : false
+    },
+    "Heavy" : {
+      "shouldTranslate" : false
+    },
+    "High" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alta"
+          }
+        }
+      }
+    },
+    "Living Room" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soggiorno"
+          }
+        }
+      }
+    },
+    "Long" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lungo"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bassa"
+          }
+        }
+      }
+    },
+    "My Room" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La mia stanza"
+          }
+        }
+      }
+    },
+    "Never" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mai"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivato"
+          }
+        }
+      }
+    },
+    "Pair it in System Settings → Bluetooth first, or pick it from the list below." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbinala prima in Impostazioni di Sistema → Bluetooth, oppure sceglila dall’elenco qui sotto."
+          }
+        }
+      }
+    },
+    "RFCOMM channel failed to open (code %d)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il canale RFCOMM non si è aperto (codice %d)"
+          }
+        }
+      }
+    },
+    "SDP query failed to start (code %d)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvio della ricerca SDP non riuscito (codice %d)"
+          }
+        }
+      }
+    },
+    "Service discovery failed (code %d). Make sure the headphones are connected as an audio device first." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricerca dei servizi non riuscita (codice %d). Assicurati prima che le cuffie siano connesse come dispositivo audio."
+          }
+        }
+      }
+    },
+    "Short" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breve"
+          }
+        }
+      }
+    },
+    "Soft" : {
+      "shouldTranslate" : false
+    },
+    "Sony control service not found. Make sure the headphones are connected as an audio device first, then try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servizio di controllo Sony non trovato. Assicurati che le cuffie siano connesse come dispositivo audio, poi riprova."
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
+    "The headphones didn't respond to the connection handshake." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cuffie non hanno risposto all’avvio della connessione."
+          }
+        }
+      }
+    },
+    "The headphones didn’t answer. Make sure they’re on and connected as an audio device, then try again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le cuffie non rispondono. Assicurati che siano accese e connesse come dispositivo audio, poi riprova."
+          }
+        }
+      }
+    },
+    "Tried to write with no open channel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tentativo di scrittura senza un canale aperto"
+          }
+        }
+      }
+    },
+    "Unknown device" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo sconosciuto"
+          }
+        }
+      }
+    },
+    "When Taken Off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando le togli"
+          }
+        }
+      }
+    },
+    "Write failed (code %d)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrittura non riuscita (codice %d)"
+          }
+        }
+      }
+    },
+    "macOS reported no Bluetooth services for these headphones." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS non ha trovato servizi Bluetooth per queste cuffie."
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

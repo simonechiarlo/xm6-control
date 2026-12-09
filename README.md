@@ -85,6 +85,12 @@ The widget runs in its own sandbox and can't hold the Bluetooth connection, so t
 
 To work on the interface without the headphones, launch with `--demo`: it fills in a connected state and sends nothing over Bluetooth. Add `--dark` to force the dark appearance.
 
+### Languages
+
+XM6 Control is available in English and Italian and follows the language set in **System Settings → General → Language & Region**. To use another language for XM6 Control only, add the app under **Applications** in that same pane.
+
+Every text is in a String Catalog: `Localizable.xcstrings` in the app, the widget, `SonyHeadphonesKit` and `XM6Shared`, plus `InfoPlist.xcstrings` for the Bluetooth permission prompt. A new language only needs its translations added there, for example by opening the catalogs in Xcode.
+
 ### Avoiding permission re-prompts across rebuilds
 
 Ad-hoc-signed apps get a new identity every build, so macOS re-asks for Bluetooth each rebuild. To fix this permanently, create a self-signed signing certificate once:
