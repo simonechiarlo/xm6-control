@@ -59,6 +59,16 @@ struct SettingsView: View {
             }
 
             Section {
+                LabeledContent("Switch noise control") {
+                    ShortcutRecorder(shortcut: $settings.noiseControlShortcut)
+                }
+            } header: {
+                Text("Keyboard Shortcut")
+            } footer: {
+                Text("Works in any app. Each press moves on to the next mode: Noise Canceling, Ambient Sound, Off.")
+            }
+
+            Section {
                 LabeledContent("Desktop & Notification Center") {
                     Text("Edit Widgets\u{2026}, then XM6 Control")
                         .foregroundStyle(.secondary)

@@ -19,6 +19,7 @@ final class AppSettings: ObservableObject {
     private static let menuBarIconOnlyWhenConnectedKey = "menuBarIconOnlyWhenConnected"
     private static let showsBatteryInMenuBarKey = "showsBatteryInMenuBar"
     private static let warnsWhenBatteryLowKey = "warnsWhenBatteryLow"
+    private static let noiseControlShortcutKey = "noiseControlShortcut"
 
     /// `true` runs as a menu bar accessory: no Dock icon, no app-switcher entry, the
     /// menu bar panel is the whole interface. `false` is a normal Mac app.
@@ -52,6 +53,17 @@ final class AppSettings: ObservableObject {
     @Published var warnsWhenBatteryLow: Bool {
         didSet {
             UserDefaults.standard.set(warnsWhenBatteryLow, forKey: Self.warnsWhenBatteryLowKey)
+        }
+    }
+
+    /// A key combination that switches noise control from any app, or nil for none.
+    /// There's no default, since any fixed combination could clash with another app.
+    @Published var noiseControlShortcut: KeyboardShortcutSetting? {
+        didSet {
+            if let data = try? JSONEncoder().encode(noiseControlShortcut) {
+                UserDefaults.standard.set(data, forKey: Self.noiseControlShortcutKey)
+            }
+            GlobalShortcut.shared.register(noiseControlShortcut)
         }
     }
 
@@ -96,6 +108,8 @@ final class AppSettings: ObservableObject {
             UserDefaults.standard.object(forKey: Self.menuBarIconOnlyWhenConnectedKey) as? Bool ?? true
         showsBatteryInMenuBar = UserDefaults.standard.object(forKey: Self.showsBatteryInMenuBarKey) as? Bool ?? true
         warnsWhenBatteryLow = UserDefaults.standard.object(forKey: Self.warnsWhenBatteryLowKey) as? Bool ?? true
+        noiseControlShortcut = UserDefaults.standard.data(forKey: Self.noiseControlShortcutKey)
+            .flatMap { try? JSONDecoder().decode(KeyboardShortcutSetting?.self, from: $0) } ?? nil
         refreshLaunchAtLogin()
         // Pick up a change made in System Settings while the app was in the background.
         activeObserver = NotificationCenter.default.addObserver(
@@ -111,6 +125,14 @@ final class AppSettings: ObservableObject {
         self.controller = controller
         controller.protocolLoggingEnabled = protocolLoggingEnabled
         controller.appliesConnectDefaults = appliesConnectDefaults
+        GlobalShortcut.shared.action = { [weak controller] in
+            if let mode = controller?.cycleNoiseControl() {
+                NoiseControlHUD.show(mode)
+            } else {
+                NoiseControlHUD.showNotConnected()
+            }
+        }
+        GlobalShortcut.shared.register(noiseControlShortcut)
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {
