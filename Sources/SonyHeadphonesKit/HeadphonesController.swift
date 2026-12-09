@@ -201,14 +201,20 @@ public final class HeadphonesController: ObservableObject {
     @discardableResult
     public func cycleNoiseControl() -> AmbientSoundMode? {
         guard connectionState == .connected else { return nil }
-        var state = ambientSound ?? AmbientSoundState()
-        state.mode = switch state.mode {
+        let next: AmbientSoundMode = switch ambientSound?.mode ?? .noiseCancelling {
         case .noiseCancelling: .ambientSound
         case .ambientSound: .off
         case .off: .noiseCancelling
         }
+        setNoiseControl(next)
+        return next
+    }
+
+    /// Switches noise control to `mode`, keeping the ambient level and focus on voice.
+    public func setNoiseControl(_ mode: AmbientSoundMode) {
+        var state = ambientSound ?? AmbientSoundState()
+        state.mode = mode
         setAmbientSound(state)
-        return state.mode
     }
 
     public func setAmbientSound(_ state: AmbientSoundState) {

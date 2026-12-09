@@ -65,9 +65,7 @@ final class WidgetBridge {
         }
         switch command {
         case .setNoiseMode(let mode):
-            var state = controller.ambientSound ?? AmbientSoundState()
-            state.mode = mode.kitValue
-            controller.setAmbientSound(state)
+            controller.setNoiseControl(mode.kitValue)
         case .setListeningMode(let mode):
             controller.setListeningMode(mode.kitValue)
         case .setEqualizer(let preset):
