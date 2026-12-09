@@ -63,7 +63,7 @@ public final class HeadphonesController: ObservableObject {
         return adjusted
     }
 
-    private let connection = RFCOMMConnection()
+    private let connection: any HeadphonesTransport
     private let frameParser = FrameParser()
     private let protocolLog = ProtocolLog()
 
@@ -84,7 +84,13 @@ public final class HeadphonesController: ObservableObject {
     private var watcher: HeadphonesWatcher?
     private var automaticConnectTask: Task<Void, Never>?
 
-    public init() {
+    public convenience init() {
+        self.init(transport: RFCOMMConnection())
+    }
+
+    /// Talks through `transport` instead of Bluetooth; the tests use this.
+    init(transport: any HeadphonesTransport) {
+        connection = transport
         connection.onEvent = { [weak self] event in
             guard let self else { return }
             Task { @MainActor in
@@ -134,7 +140,7 @@ public final class HeadphonesController: ObservableObject {
     /// Starts a session with headphones that just connected to the Mac, unless one is
     /// already running. The delay lets a headset that was just turned on finish bringing
     /// up its audio first, which is when it answers on the control channel.
-    private func headphonesConnectedToMac(_ device: PairedDeviceInfo, after delay: Duration) {
+    func headphonesConnectedToMac(_ device: PairedDeviceInfo, after delay: Duration) {
         automaticConnectTask?.cancel()
         automaticConnectTask = Task { [weak self] in
             try? await Task.sleep(for: delay)
