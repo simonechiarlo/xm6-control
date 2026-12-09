@@ -1,0 +1,106 @@
+name: Release
+
+# Pushing a tag such as v2.1 builds the app, checks it, and publishes a GitHub release
+# with the disk image, its checksum, and the notes for that version from CHANGELOG.md.
+# Started by hand from the Actions tab, it does everything except publishing, as a
+# rehearsal.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: xcode-27
+    timeout-minutes: 45
+    permissions:
+      contents: write # to create the release
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: xcodebuild -version && swift --version
+      - name: Version
+        run: |
+          version=$(awk -F '"' '/MARKETING_VERSION:/ { print $2; exit }' project.yml)
+          if [ -z "$version" ]; then
+            echo "::error::No MARKETING_VERSION in project.yml"
+            exit 1
+          fi
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME doesn't match the version in project.yml ($version)"
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Release notes
+        run: |
+          notes="$RUNNER_TEMP/notes.md"
+          # The section of CHANGELOG.md for this version, without its heading.
+          awk -v version="$VERSION" '
+            /^## / { if (found) exit; found = ($2 == version); next }
+            found
+          ' CHANGELOG.md > "$notes"
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            echo "::error::CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+          cat >> "$notes" <<EOF
+
+          ### Install
+
+          Open **XM6-Control-$VERSION.dmg** and drag XM6 Control onto Applications. It needs macOS 26 or later, on an Apple silicon or Intel Mac.
+
+          The app isn't notarized by Apple, so the first time macOS won't open it: click Done, open System Settings → Privacy & Security, and click **Open Anyway** next to the message about XM6 Control. More in the [README]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY#install).
+          EOF
+      - name: Protocol tests
+        run: swift test
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build the disk image
+        run: ./Scripts/make_dmg.sh
+      - name: Check the app in the disk image
+        run: |
+          mount=$(hdiutil attach -nobrowse -readonly -noautoopen "dist/XM6-Control-$VERSION.dmg" \
+            | awk -F '\t' '/\/Volumes\// { print $NF; exit }')
+          trap 'hdiutil detach -quiet "$mount"' EXIT
+          app="$mount/XM6 Control.app"
+          codesign --verify --deep --strict "$app"
+          for bundle in "$app" "$app/Contents/PlugIns/XM6Widget.appex"; do
+            codesign -dv "$bundle" 2>&1 | grep -q "flags=.*runtime" \
+              || { echo "::error::$bundle is not signed with the Hardened Runtime"; exit 1; }
+          done
+          for binary in "$app/Contents/MacOS/XM6 Control" "$app/Contents/PlugIns/XM6Widget.appex/Contents/MacOS/XM6Widget"; do
+            archs=$(lipo -archs "$binary")
+            [[ " $archs " == *" arm64 "* && " $archs " == *" x86_64 "* ]] \
+              || { echo "::error::$binary is built for $archs only, not for both arm64 and x86_64"; exit 1; }
+          done
+          shown=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$app/Contents/Info.plist")
+          [ "$shown" = "$VERSION" ] || { echo "::error::The app calls itself $shown, not $VERSION"; exit 1; }
+      - name: Checksum
+        working-directory: dist
+        run: shasum -a 256 "XM6-Control-$VERSION.dmg" | tee SHA256SUMS.txt
+      - name: Publish the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/XM6-Control-$VERSION.dmg" dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "XM6 Control $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            --verify-tag
+      - name: Show what would be published
+        if: github.ref_type != 'tag'
+        run: |
+          {
+            echo "Rehearsal: nothing was published. Release notes for $VERSION:"
+            echo
+            cat "$RUNNER_TEMP/notes.md"
+          } >> "$GITHUB_STEP_SUMMARY"
