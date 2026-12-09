@@ -40,24 +40,20 @@ Based on [ruimartins23/xm6-control](https://github.com/ruimartins23/xm6-control)
 
 The app is **event-driven**: 0% CPU at idle, no polling, negligible battery impact. Nothing animates continuously; motion is limited to feedback on your own input and to state changes.
 
-## Requirements
+## Install
 
-- macOS 26+ (built and tested on macOS 27)
-- Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). The Command Line Tools alone are not enough: the widget extension can only be built by `xcodebuild`, and the SwiftUI macros the app uses ship only with Xcode
-- A Sony WH-1000XM6 paired in **System Settings → Bluetooth**
+1. Download the disk image, **XM6-Control-<version>.dmg**, from the [latest release](https://github.com/simonechiarlo/xm6-control/releases/latest).
+2. Open it and drag **XM6 Control** onto **Applications**.
+3. Open XM6 Control from Applications. The app isn't notarized by Apple, which takes a paid developer account, so the first time macOS says it can't verify it. Click **Done**, open **System Settings → Privacy & Security**, and click **Open Anyway** next to the message about XM6 Control. macOS asks for your password and remembers the choice.
+4. Click **Allow** when macOS asks for Bluetooth access. To have XM6 Control start with your Mac, turn on **Open at login** in Settings (⌘,).
 
-## Build & Run
+It needs macOS 26 or later, on an Apple silicon or Intel Mac, and the headphones paired in **System Settings → Bluetooth**.
 
-```sh
-git clone https://github.com/simonechiarlo/xm6-control.git
-cd xm6-control
-./Scripts/build_app.sh
-open ".build/XM6 Control.app"
-```
+To update, replace the app in Applications with the one from the new release. macOS asks again as in steps 3 and 4, because each build has a signature of its own.
 
-That's it. The script generates the Xcode project, builds the app with its widget extension, generates the app icon, and signs the bundle. Drag `XM6 Control.app` to `/Applications` if you want it permanent, and turn on **Open at login** in Settings (⌘,) to start it when you log in.
+Each release lists the SHA-256 checksum of its disk image in **SHA256SUMS.txt**. To compare, run `shasum -a 256 ~/Downloads/XM6-Control-*.dmg` in Terminal.
 
-On first launch macOS asks for Bluetooth permission. Click **Allow**. Make sure the headphones are powered on and connected as an audio device before hitting **Try Again** if the first connection races.
+## Using XM6 Control
 
 ### Window or menu bar
 
@@ -117,6 +113,25 @@ XM6 Control is available in English and Italian and follows the language set in 
 
 Every text is in a String Catalog: `Localizable.xcstrings` in the app, the widget, `SonyHeadphonesKit` and `XM6Shared`, plus `InfoPlist.xcstrings` for the Bluetooth permission prompt. A new language only needs its translations added there, for example by opening the catalogs in Xcode.
 
+## Building from source
+
+You need:
+
+- macOS 26 or later (built and tested on macOS 27)
+- Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`). The Command Line Tools alone are not enough: the widget extension can only be built by `xcodebuild`, and the SwiftUI macros the app uses ship only with Xcode
+- A Sony WH-1000XM6 paired in **System Settings → Bluetooth**
+
+```sh
+git clone https://github.com/simonechiarlo/xm6-control.git
+cd xm6-control
+./Scripts/build_app.sh
+open ".build/XM6 Control.app"
+```
+
+That's it. The script generates the Xcode project, builds the app with its widget extension, generates the app icon, and signs the bundle. Drag `XM6 Control.app` to `/Applications` if you want it permanent, and turn on **Open at login** in Settings (⌘,) to start it when you log in.
+
+On first launch macOS asks for Bluetooth permission. Click **Allow**. Make sure the headphones are powered on and connected as an audio device before hitting **Try Again** if the first connection races.
+
 ### Avoiding permission re-prompts across rebuilds
 
 Ad-hoc-signed apps get a new identity every build, so macOS re-asks for Bluetooth each rebuild. To fix this permanently, create a self-signed signing certificate once:
@@ -125,6 +140,8 @@ Ad-hoc-signed apps get a new identity every build, so macOS re-asks for Bluetoot
 2. Name: `XM6Dev` · Identity Type: *Self-Signed Root* · Certificate Type: **Code Signing**
 3. Rebuild. The script detects `XM6Dev` automatically and uses it from then on.
 
+The trade-off: once `codesign` may use the certificate, any program running under your account can sign itself as XM6 Control with it and inherit the Bluetooth permission. An ad-hoc signature ties the permission to one exact build instead, so on the Mac you use every day, the release build and an occasional prompt are the safer choice.
+
 ### Artwork
 
 `Sources/XM6Control/Resources/headphones.png` drives two things: the image at the top of the dashboard, and the app icon. The build script trims it to its opaque bounds and generates `AppIcon.icns` from it, so the Dock icon is the headphones themselves. A checkout without that file falls back to original vector artwork for both.
@@ -132,6 +149,13 @@ Ad-hoc-signed apps get a new identity every build, so macOS re-asks for Bluetoot
 To use a photo of your own headphones instead, replace that file (a real PNG with a transparent background, not a WebP), or drop one at `~/Library/Application Support/XM6 Control/headphones.png` to change the in-app image without a rebuild.
 
 The menu bar icon is drawn rather than taken from the photo. A menu bar image has to be a template, which keeps only its alpha, and the photo's three-quarter view collapses into a featureless blob at that size.
+
+### Releasing
+
+1. Set `MARKETING_VERSION`, and raise `CURRENT_PROJECT_VERSION`, in `project.yml`. Add a section for the new version to `CHANGELOG.md`.
+2. Commit, then tag the commit with the version and push the tag: `git tag v2.1 && git push origin v2.1`.
+
+The Release workflow then builds the universal app, checks its signature and architectures, and publishes a GitHub release with the disk image, its checksum, and the version's section of the changelog. Started by hand from the Actions tab, it rehearses all of that without publishing. `./Scripts/make_dmg.sh` builds the same disk image locally, in `dist/`.
 
 ## Architecture
 
@@ -196,7 +220,7 @@ swift test
 | "Couldn't find a paired WH-1000XM6" | Pair the headphones in System Settings → Bluetooth first |
 | Connect fails immediately | Make sure the headphones show as *Connected* (audio) in the Bluetooth menu, then Try Again |
 | Stuck on "Connecting…", or "macOS reported no Bluetooth services" | Disconnect and reconnect the headphones. See [below](#stuck-on-connecting-disconnect-and-reconnect) |
-| Bluetooth permission prompt after rebuild | Expected with ad-hoc signing. See the `XM6Dev` certificate setup above |
+| Bluetooth permission prompt after an update or a rebuild | Expected: each build has a signature of its own. Click **Allow**. For rebuilds, see the `XM6Dev` certificate above |
 | A section shows "not reported" or "Device list unavailable" | That query wasn't answered; the other controls still work. Turn on the protocol log in Settings and open an issue with the log |
 | Menu bar icon missing | It shows only while the headphones are connected, unless "Show the menu bar icon only while connected" is off in Settings → General. If the headphones are connected, the app may not be running: launch it again |
 | No Dock icon and no window | "Show only in the menu bar" is enabled. Turn it off in Settings → General (gear button in the menu bar panel, or open the app from Applications) |
