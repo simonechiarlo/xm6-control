@@ -41,7 +41,7 @@ struct XM6ControlApp: App {
                 .environmentObject(controller)
                 .environmentObject(settings)
                 .environmentObject(profiles)
-                .background(DashboardWindowReader { MainWindowTracker.shared.window = $0 })
+                .background(WindowReader { MainWindowTracker.shared.window = $0 })
                 .frame(minWidth: 420, idealWidth: 460, maxWidth: 640, minHeight: 520, idealHeight: 760)
                 .onAppear {
                     // The stored preference has to be pushed onto NSApp once the app is

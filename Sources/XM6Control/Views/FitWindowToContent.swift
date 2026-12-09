@@ -18,7 +18,7 @@ private struct FitWindowToContent: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background(WindowReader(window: $window))
+            .background(WindowReader { if window !== $0 { window = $0 } })
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 // How much taller the content is than the space it has.
                 geometry.contentSize.height + geometry.contentInsets.top
@@ -45,21 +45,5 @@ private struct FitWindowToContent: ViewModifier {
         frame.origin.y = max(frame.origin.y, visible.minY)
         frame.origin.y = min(frame.origin.y, visible.maxY - height)
         window.setFrame(frame, display: true, animate: false)
-    }
-}
-
-private struct WindowReader: NSViewRepresentable {
-    @Binding var window: NSWindow?
-
-    func makeNSView(context _: Context) -> NSView {
-        let view = NSView()
-        DispatchQueue.main.async { window = view.window }
-        return view
-    }
-
-    func updateNSView(_ nsView: NSView, context _: Context) {
-        if window == nil {
-            DispatchQueue.main.async { window = nsView.window }
-        }
     }
 }
