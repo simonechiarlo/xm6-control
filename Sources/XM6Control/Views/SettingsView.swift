@@ -42,7 +42,7 @@ struct SettingsView: View {
             } header: {
                 Text("Headphones")
             } footer: {
-                Text("If the headphones connect with noise control off, switch them to Noise Cancelling, and raise an Ambient Sound level of 0 to 15.")
+                Text("If the headphones connect with noise control off, switch them to Noise Canceling, and raise an Ambient Sound level of 0 to 15.")
             }
 
             Section {

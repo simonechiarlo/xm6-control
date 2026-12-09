@@ -47,7 +47,7 @@ public final class HeadphonesController: ObservableObject {
     }
 
     /// Whether to adjust the noise control the headphones report right after
-    /// connecting: noise control Off becomes Noise Cancelling, and an Ambient Sound
+    /// connecting: noise control Off becomes Noise Canceling, and an Ambient Sound
     /// level of 0 becomes 15. Only that first report is adjusted; later ones, such as
     /// changes made on the headphones themselves, are shown as they are. Off by
     /// default, so the kit changes nothing it wasn't asked to; the app turns it on

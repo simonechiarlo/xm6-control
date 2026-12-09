@@ -16,7 +16,7 @@ Based on [ruimartins23/xm6-control](https://github.com/ruimartins23/xm6-control)
 
 | Feature | Status |
 |---|---|
-| Noise Cancelling / Ambient Sound / Off | ✅ with ambient level slider (0–20) and Focus on Voice |
+| Noise Canceling / Ambient Sound / Off | ✅ with ambient level slider (0–20) and Focus on Voice |
 | Listening Mode (Standard / Background Music / Cinema) | ✅ including BGM room size (My Room / Living Room / Cafe) |
 | Equalizer presets (Off, Heavy, Clear, Hard, Soft, Custom) | ✅ XM6-native preset codes |
 | Custom equalizer | ✅ ten band faders, written live as you drag |
@@ -71,7 +71,7 @@ Use **Save Current…** in Sound to save the curve reported by the headphones. C
 
 ### Noise control when connecting
 
-When the headphones connect with noise control off, XM6 Control switches them to Noise Cancelling, and it raises an Ambient Sound level of 0 to 15. Only that first report is adjusted: changes made on the headphones afterwards are left alone. Turn off **Turn on noise control when connecting** in Settings (⌘,) to keep the headphones exactly as they connect.
+When the headphones connect with noise control off, XM6 Control switches them to Noise Canceling, and it raises an Ambient Sound level of 0 to 15. Only that first report is adjusted: changes made on the headphones afterwards are left alone. Turn off **Turn on noise control when connecting** in Settings (⌘,) to keep the headphones exactly as they connect.
 
 ### Widget
 
