@@ -4,7 +4,9 @@ import SwiftUI
 
 /// App preferences, in the standard ⌘, window rather than as checkboxes under the
 /// headphone controls they have nothing to do with. Split into tabs, as in the
-/// Settings of Apple's own apps, so that no page is taller than a small screen.
+/// Settings of Apple's own apps, so that no page is taller than a small screen. As
+/// there too, each label says what the option does, with no description under it;
+/// the README has the details.
 struct SettingsView: View {
     /// Settings reopens on the tab used last, as Apple's apps do.
     @AppStorage("settingsTab") private var selection = SettingsTab.general
@@ -55,6 +57,7 @@ private struct GeneralSettings: View {
                     set: { settings.setLaunchAtLogin($0) }
                 ))
             } footer: {
+                // Only when there is something left to do.
                 if settings.launchAtLoginStatus == .requiresApproval {
                     HStack {
                         Text("Allow XM6 Control in Login Items to finish turning this on.")
@@ -65,33 +68,20 @@ private struct GeneralSettings: View {
                     }
                 } else if let error = settings.launchAtLoginError {
                     Text(error).foregroundStyle(.red)
-                } else {
-                    Text("Starts XM6 Control when you log in, so the menu bar panel and the widget are ready.")
                 }
             }
 
             Section {
                 Toggle("Show only in the menu bar", isOn: $settings.menuBarOnly)
-            } footer: {
-                Text("Hides the Dock icon. The menu bar panel stays available and can reopen the main window.")
-            }
-
-            Section {
                 Toggle("Show the menu bar icon only while connected", isOn: $settings.menuBarIconOnlyWhenConnected)
                 Toggle("Show the battery level next to the icon", isOn: $settings.showsBatteryInMenuBar)
-            } footer: {
-                Text("The icon appears while the headphones are connected. Otherwise, open XM6 Control from Applications or Spotlight.")
             }
 
-            Section {
+            Section("Widget") {
                 LabeledContent("Desktop & Notification Center") {
                     Text("Edit Widgets\u{2026}, then XM6 Control")
                         .foregroundStyle(.secondary)
                 }
-            } header: {
-                Text("Widget")
-            } footer: {
-                Text("Right-click the desktop or open Notification Center and choose Edit Widgets to add the XM6 widget.")
             }
         }
     }
@@ -106,24 +96,13 @@ private struct HeadphonesSettings: View {
         SettingsPage {
             Section {
                 Toggle("Turn on noise control when connecting", isOn: $settings.appliesConnectDefaults)
-            } footer: {
-                Text("If the headphones connect with noise control off, switch them to Noise Canceling, and raise an Ambient Sound level of 0 to 15.")
-            }
-
-            Section {
                 Toggle("Warn when the battery is low", isOn: $settings.warnsWhenBatteryLow)
-            } footer: {
-                Text("A notification when the headphones reach 20%, and again at 10%.")
             }
 
-            Section {
+            Section("Keyboard Shortcut") {
                 LabeledContent("Switch noise control") {
                     ShortcutRecorder(shortcut: $settings.noiseControlShortcut)
                 }
-            } header: {
-                Text("Keyboard Shortcut")
-            } footer: {
-                Text("Works in any app. Each press moves on to the next mode: Noise Canceling, Ambient Sound, Off.")
             }
         }
     }
@@ -136,13 +115,9 @@ private struct AdvancedSettings: View {
 
     var body: some View {
         SettingsPage {
-            Section {
+            Section("Diagnostics") {
                 Toggle("Write protocol log", isOn: $settings.protocolLoggingEnabled)
                 LabeledContent("Protocol") { Text(protocolText) }
-            } header: {
-                Text("Diagnostics")
-            } footer: {
-                Text("Writes a hex transcript of every frame to protocol.log in Application Support.")
             }
         }
     }

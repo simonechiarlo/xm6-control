@@ -10,16 +10,6 @@
     "+%lld" : {
       "shouldTranslate" : false
     },
-    "A notification when the headphones reach 20%, and again at 10%." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una notifica quando le cuffie arrivano al 20%, e un’altra al 10%."
-          }
-        }
-      }
-    },
     "Active profile" : {
       "localizations" : {
         "it" : {
@@ -456,32 +446,12 @@
         }
       }
     },
-    "Hides the Dock icon. The menu bar panel stays available and can reopen the main window." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nasconde l’icona nel Dock. Il pannello nella barra dei menu resta disponibile e può riaprire la finestra principale."
-          }
-        }
-      }
-    },
     "High" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alti"
-          }
-        }
-      }
-    },
-    "If the headphones connect with noise control off, switch them to Noise Canceling, and raise an Ambient Sound level of 0 to 15." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se le cuffie si connettono con il controllo del rumore disattivato, attiva Cancellazione rumore, e porta a 15 un livello di Suono ambientale pari a 0."
           }
         }
       }
@@ -876,16 +846,6 @@
         }
       }
     },
-    "Right-click the desktop or open Notification Center and choose Edit Widgets to add the XM6 widget." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fai clic con il tasto destro sulla scrivania, o apri Centro Notifiche, e scegli Modifica widget per aggiungere il widget XM6."
-          }
-        }
-      }
-    },
     "Save" : {
       "localizations" : {
         "it" : {
@@ -1042,16 +1002,6 @@
         }
       }
     },
-    "Starts XM6 Control when you log in, so the menu bar panel and the widget are ready." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avvia XM6 Control quando accedi, così il pannello nella barra dei menu e il widget sono pronti."
-          }
-        }
-      }
-    },
     "Switch Noise Control" : {
       "localizations" : {
         "it" : {
@@ -1138,16 +1088,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le cuffie non hanno ancora comunicato il livello della batteria."
-          }
-        }
-      }
-    },
-    "The icon appears while the headphones are connected. Otherwise, open XM6 Control from Applications or Spotlight." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’icona compare mentre le cuffie sono connesse. Altrimenti, apri XM6 Control da Applicazioni o da Spotlight."
           }
         }
       }
@@ -1392,32 +1332,12 @@
         }
       }
     },
-    "Works in any app. Each press moves on to the next mode: Noise Canceling, Ambient Sound, Off." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Funziona in qualsiasi app. Ogni pressione passa alla modalità successiva: Cancellazione rumore, Suono ambientale, Disattivato."
-          }
-        }
-      }
-    },
     "Write protocol log" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scrivi il log del protocollo"
-          }
-        }
-      }
-    },
-    "Writes a hex transcript of every frame to protocol.log in Application Support." : {
-      "localizations" : {
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scrive in protocol.log, in Application Support, la trascrizione esadecimale di ogni frame."
           }
         }
       }
