@@ -30,6 +30,16 @@
         }
       }
     },
+    "Advanced" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanzate"
+          }
+        }
+      }
+    },
     "Allow XM6 Control in Login Items to finish turning this on." : {
       "localizations" : {
         "it" : {
@@ -382,6 +392,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Focus sulla voce"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generale"
           }
         }
       }

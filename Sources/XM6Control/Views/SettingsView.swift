@@ -3,13 +3,52 @@ import SonyHeadphonesKit
 import SwiftUI
 
 /// App preferences, in the standard ⌘, window rather than as checkboxes under the
-/// headphone controls they have nothing to do with.
+/// headphone controls they have nothing to do with. Split into tabs, as in the
+/// Settings of Apple's own apps, so that no page is taller than a small screen.
 struct SettingsView: View {
-    @EnvironmentObject private var controller: HeadphonesController
+    /// Settings reopens on the tab used last, as Apple's apps do.
+    @AppStorage("settingsTab") private var selection = SettingsTab.general
+
+    var body: some View {
+        TabView(selection: $selection) {
+            Tab("General", systemImage: "gearshape", value: .general) {
+                GeneralSettings()
+            }
+            Tab("Headphones", systemImage: "headphones", value: .headphones) {
+                HeadphonesSettings()
+            }
+            Tab("Advanced", systemImage: "gearshape.2", value: .advanced) {
+                AdvancedSettings()
+            }
+        }
+    }
+}
+
+enum SettingsTab: String {
+    case general
+    case headphones
+    case advanced
+}
+
+/// One tab's page: a grouped form at the width all tabs share and as tall as its
+/// content, so switching tabs changes only the window's height.
+private struct SettingsPage<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        Form { content }
+            .formStyle(.grouped)
+            .frame(width: 460)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// How the app starts and where it shows up.
+private struct GeneralSettings: View {
     @EnvironmentObject private var settings: AppSettings
 
     var body: some View {
-        Form {
+        SettingsPage {
             Section {
                 Toggle("Open at login", isOn: Binding(
                     get: { settings.launchAtLogin },
@@ -45,9 +84,28 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("Turn on noise control when connecting", isOn: $settings.appliesConnectDefaults)
+                LabeledContent("Desktop & Notification Center") {
+                    Text("Edit Widgets\u{2026}, then XM6 Control")
+                        .foregroundStyle(.secondary)
+                }
             } header: {
-                Text("Headphones")
+                Text("Widget")
+            } footer: {
+                Text("Right-click the desktop or open Notification Center and choose Edit Widgets to add the XM6 widget.")
+            }
+        }
+    }
+}
+
+/// What the app does with the headphones on its own: when they connect, when the
+/// battery runs low, and from the keyboard.
+private struct HeadphonesSettings: View {
+    @EnvironmentObject private var settings: AppSettings
+
+    var body: some View {
+        SettingsPage {
+            Section {
+                Toggle("Turn on noise control when connecting", isOn: $settings.appliesConnectDefaults)
             } footer: {
                 Text("If the headphones connect with noise control off, switch them to Noise Canceling, and raise an Ambient Sound level of 0 to 15.")
             }
@@ -67,18 +125,17 @@ struct SettingsView: View {
             } footer: {
                 Text("Works in any app. Each press moves on to the next mode: Noise Canceling, Ambient Sound, Off.")
             }
+        }
+    }
+}
 
-            Section {
-                LabeledContent("Desktop & Notification Center") {
-                    Text("Edit Widgets\u{2026}, then XM6 Control")
-                        .foregroundStyle(.secondary)
-                }
-            } header: {
-                Text("Widget")
-            } footer: {
-                Text("Right-click the desktop or open Notification Center and choose Edit Widgets to add the XM6 widget.")
-            }
+/// For reporting a problem: the protocol log and the protocol version in use.
+private struct AdvancedSettings: View {
+    @EnvironmentObject private var controller: HeadphonesController
+    @EnvironmentObject private var settings: AppSettings
 
+    var body: some View {
+        SettingsPage {
             Section {
                 Toggle("Write protocol log", isOn: $settings.protocolLoggingEnabled)
                 LabeledContent("Protocol") { Text(protocolText) }
@@ -88,9 +145,6 @@ struct SettingsView: View {
                 Text("Writes a hex transcript of every frame to protocol.log in Application Support.")
             }
         }
-        .formStyle(.grouped)
-        .frame(width: 460)
-        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var protocolText: LocalizedStringResource {
