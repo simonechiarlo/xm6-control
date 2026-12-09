@@ -7,6 +7,10 @@ import XM6Shared
 /// no value (the App Intents runtime couldn't resolve the enum's metadata for this
 /// ad-hoc signed bundle), so every tap ran with a nil parameter and failed with
 /// error 2010. An intent without parameters has nothing to encode.
+///
+/// Each one is for the widget's buttons only, so it isn't offered in the Shortcuts
+/// app, which gets the app's own actions instead. The App Intents metadata only
+/// reads isDiscoverable declared on each type, not a default from this protocol.
 protocol WidgetCommandIntent: AppIntent {
     static var command: WidgetCommand { get }
 }
@@ -29,16 +33,19 @@ extension WidgetCommandIntent {
 
 struct SetNoiseCancellingIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Turn On Noise Canceling"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setNoiseMode(.noiseCancelling)
 }
 
 struct SetAmbientSoundIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Turn On Ambient Sound"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setNoiseMode(.ambientSound)
 }
 
 struct SetNoiseControlOffIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Turn Off Noise Control"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setNoiseMode(.off)
 }
 
@@ -46,16 +53,19 @@ struct SetNoiseControlOffIntent: WidgetCommandIntent {
 
 struct SetStandardListeningIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Standard Listening Mode"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setListeningMode(.standard)
 }
 
 struct SetBackgroundMusicIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Background Music Mode"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setListeningMode(.backgroundMusic)
 }
 
 struct SetCinemaIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Cinema Mode"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setListeningMode(.cinema)
 }
 
@@ -63,30 +73,36 @@ struct SetCinemaIntent: WidgetCommandIntent {
 
 struct SetEqualizerOffIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Turn Off Equalizer"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setEqualizer(.off)
 }
 
 struct SetEqualizerHeavyIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Heavy Equalizer"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setEqualizer(.heavy)
 }
 
 struct SetEqualizerClearIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Clear Equalizer"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setEqualizer(.clear)
 }
 
 struct SetEqualizerHardIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Hard Equalizer"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setEqualizer(.hard)
 }
 
 struct SetEqualizerSoftIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Soft Equalizer"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setEqualizer(.soft)
 }
 
 struct SetEqualizerCustomIntent: WidgetCommandIntent {
     static let title: LocalizedStringResource = "Use Custom Equalizer"
+    static let isDiscoverable = false
     static let command = WidgetCommand.setEqualizer(.custom)
 }

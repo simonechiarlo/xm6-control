@@ -13,7 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 @main
 struct XM6ControlApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var profiles = EqualizerProfileStore()
+    @StateObject private var profiles: EqualizerProfileStore
     @StateObject private var controller: HeadphonesController
     @StateObject private var settings: AppSettings
     private let widgetBridge: WidgetBridge
@@ -26,8 +26,13 @@ struct XM6ControlApp: App {
         let settings = AppSettings()
         settings.bind(to: controller)
         _settings = StateObject(wrappedValue: settings)
+        let profiles = EqualizerProfileStore()
+        _profiles = StateObject(wrappedValue: profiles)
         widgetBridge = WidgetBridge(controller: controller)
         batteryNotifier = BatteryNotifier(controller: controller, settings: settings)
+        // The Shortcuts actions work on the same session and profiles as the windows.
+        ShortcutsTarget.controller = controller
+        ShortcutsTarget.profiles = profiles
 
         // `--demo` fills in a connected state without Bluetooth, for working on the
         // interface away from the headphones.

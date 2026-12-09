@@ -45,6 +45,20 @@ final class EqualizerProfileStore: ObservableObject {
         return profiles.first { $0.bands == bands }
     }
 
+    /// The saved profile with this name, as the Shortcuts action looks it up.
+    func profile(named name: String) -> EqualizerProfile? {
+        Self.profile(named: name, in: profiles)
+    }
+
+    /// Matches names the way a person types them: case, accents and surrounding
+    /// spaces don't matter.
+    nonisolated static func profile(named name: String, in profiles: [EqualizerProfile]) -> EqualizerProfile? {
+        let wanted = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return profiles.first {
+            $0.name.compare(wanted, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+        }
+    }
+
     /// What to call the equalizer's current state: a Sony preset, a saved profile
     /// whose curve is loaded in the custom slot, plain "Custom", or "Personalized"
     /// for a preset id the app doesn't recognise.
