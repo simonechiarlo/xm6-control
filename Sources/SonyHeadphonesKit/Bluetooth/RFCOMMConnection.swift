@@ -43,16 +43,30 @@ public final class RFCOMMConnection: NSObject {
     // MARK: - Discovery
 
     public static func pairedDevices() -> [PairedDeviceInfo] {
-        guard let raw = IOBluetoothDevice.pairedDevices() else { return [] }
-        return raw.compactMap { obj in
-            guard let device = obj as? IOBluetoothDevice, let address = device.addressString else { return nil }
-            let name = device.name ?? device.nameOrAddress ?? address
-            return PairedDeviceInfo(id: address, name: name)
-        }
+        (IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice] ?? []).compactMap(info(for:))
     }
 
     public static func findLikelyXM6() -> PairedDeviceInfo? {
-        pairedDevices().first { $0.name.localizedCaseInsensitiveContains("WH-1000XM6") }
+        pairedDevices().first(where: isLikelyXM6)
+    }
+
+    /// The paired WH-1000XM6 that is connected to this Mac right now, if any.
+    static func connectedXM6() -> PairedDeviceInfo? {
+        (IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice] ?? [])
+            .filter { $0.isConnected() }
+            .compactMap(info(for:))
+            .first(where: isLikelyXM6)
+    }
+
+    /// Recognizes the headphones by name, the way they appear in Bluetooth settings,
+    /// including a name the person has added to, such as "Simone's WH-1000XM6".
+    nonisolated static func isLikelyXM6(_ device: PairedDeviceInfo) -> Bool {
+        device.name.localizedCaseInsensitiveContains("WH-1000XM6")
+    }
+
+    static func info(for device: IOBluetoothDevice) -> PairedDeviceInfo? {
+        guard let address = device.addressString else { return nil }
+        return PairedDeviceInfo(id: address, name: device.name ?? device.nameOrAddress ?? address)
     }
 
     private static func device(forAddress address: String) -> IOBluetoothDevice? {

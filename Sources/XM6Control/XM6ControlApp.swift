@@ -29,10 +29,16 @@ struct XM6ControlApp: App {
 
         // `--demo` fills in a connected state without Bluetooth, for working on the
         // interface away from the headphones.
-        if CommandLine.arguments.contains("--demo") {
+        let isDemo = CommandLine.arguments.contains("--demo")
+        if isDemo {
             controller.loadDemoState()
         }
         ProbeMode.runIfRequested()
+        // Like AirPods: connect whenever the headphones connect to this Mac. Not in the
+        // demo, and not alongside the probe, which runs its own session.
+        if !isDemo, !ProbeMode.active {
+            controller.connectAutomatically()
+        }
     }
 
     var body: some Scene {

@@ -86,3 +86,20 @@ struct DeviceListTests {
         #expect(SonyCommands.buildSourceSwitchSet(macAddress: "AA:BB:CC") == nil)
     }
 }
+
+@Suite("Recognizing the headphones among paired devices")
+struct HeadphonesRecognitionTests {
+    @Test("The headphones are recognized by name, also when the person renamed them", arguments: [
+        "WH-1000XM6", "Simone’s WH-1000XM6", "wh-1000xm6",
+    ])
+    func recognizes(name: String) {
+        #expect(RFCOMMConnection.isLikelyXM6(PairedDeviceInfo(id: "AA:BB:CC:DD:EE:FF", name: name)))
+    }
+
+    @Test("Other headphones and devices are not", arguments: [
+        "WH-1000XM5", "AirPods Pro", "MacBook Pro",
+    ])
+    func ignoresOthers(name: String) {
+        #expect(!RFCOMMConnection.isLikelyXM6(PairedDeviceInfo(id: "AA:BB:CC:DD:EE:FF", name: name)))
+    }
+}

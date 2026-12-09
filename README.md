@@ -29,6 +29,7 @@ Based on [ruimartins23/xm6-control](https://github.com/ruimartins23/xm6-control)
 | Wearing detection (pause when taken off) | ✅ |
 | Automatic power off | ✅ |
 | Menu bar quick controls | ✅ full control without opening the app |
+| Automatic connection | ✅ connects when the headphones connect to the Mac |
 | Desktop & Notification Center widget | ✅ WidgetKit, small, medium and large: battery, noise control, listening mode and equalizer |
 | Menu-bar-only mode | ✅ optional, hides the Dock icon; on by choice, not by default |
 | Light and dark appearance | ✅ every surface tone resolves per system appearance |
@@ -62,6 +63,8 @@ On first launch macOS asks for Bluetooth permission. Click **Allow**. Make sure 
 </p>
 
 By default XM6 Control behaves like a normal Mac app: a Dock icon, and a window when you open it. The menu bar panel is always there too, so quick changes never need the window.
+
+The app connects by itself whenever the headphones connect to the Mac, for example when you turn them on.
 
 If you would rather it stay out of the way entirely, turn on **Show only in the menu bar** in Settings (⌘,). That drops the Dock icon and the app-switcher entry, and the menu bar panel becomes the whole interface. The panel's gear button opens the same Settings window, so turning it off brings the window and Dock icon back.
 
