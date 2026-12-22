@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-12-22
+
+### Fixed
+
+- XM6 Control no longer quits when another Bluetooth device connects to the Mac
+
 ## 2.0 — 2026-12-09
 
 The first release of this version of XM6 Control. It builds on the original project's 1.0 and on the macOS 26 redesign from its pull request #6.

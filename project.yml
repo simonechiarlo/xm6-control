@@ -20,8 +20,8 @@ settings:
     # SwiftUI previews. With the Hardened Runtime, library validation refuses to load
     # that ad-hoc-signed library, and the Debug app crashes at launch.
     ENABLE_DEBUG_DYLIB: NO
-    MARKETING_VERSION: "2.0"
-    CURRENT_PROJECT_VERSION: "16"
+    MARKETING_VERSION: "2.0.1"
+    CURRENT_PROJECT_VERSION: "17"
 targets:
   XM6ControlApp:
     type: application
