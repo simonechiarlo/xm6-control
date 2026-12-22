@@ -64,7 +64,9 @@ public final class RFCOMMConnection: NSObject {
         device.name.localizedCaseInsensitiveContains("WH-1000XM6")
     }
 
-    static func info(for device: IOBluetoothDevice) -> PairedDeviceInfo? {
+    /// Any thread: HeadphonesWatcher calls it on the thread IOBluetooth announces a
+    /// connection on, to read the device where it was handed over.
+    nonisolated static func info(for device: IOBluetoothDevice) -> PairedDeviceInfo? {
         guard let address = device.addressString else { return nil }
         return PairedDeviceInfo(id: address, name: device.name ?? device.nameOrAddress ?? address)
     }

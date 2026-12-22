@@ -21,3 +21,13 @@ func event(
 ) -> HeadphonesEvent? {
     SonyEventDecoder.decode(payload: bytes(hex, sourceLocation: sourceLocation), messageType: messageType)
 }
+
+/// Waits until `condition` holds, checking every 50 ms, for at most `timeout`.
+@MainActor
+func wait(upTo timeout: Duration = .seconds(3), until condition: () -> Bool) async {
+    let clock = ContinuousClock()
+    let deadline = clock.now + timeout
+    while !condition(), clock.now < deadline {
+        try? await Task.sleep(for: .milliseconds(50))
+    }
+}

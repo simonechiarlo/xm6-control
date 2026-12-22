@@ -9,9 +9,11 @@ public extension HeadphonesController {
     /// Off until called, so demo mode and the probe tools never connect on their own.
     func connectAutomatically() {
         guard !isDemo, watcher == nil else { return }
-        watcher = HeadphonesWatcher { [weak self] device in
+        let watcher = HeadphonesWatcher { [weak self] device in
             self?.headphonesConnectedToMac(device, after: .seconds(2))
         }
+        watcher.start()
+        self.watcher = watcher
         if let device = RFCOMMConnection.connectedXM6() {
             headphonesConnectedToMac(device, after: .zero)
         }
